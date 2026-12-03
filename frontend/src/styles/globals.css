@@ -189,10 +189,17 @@
      font-size literals, 18 of them between 0.62 and 0.95rem — differences no
      reader can see, but enough that two cards written a week apart never
      quite agreed. Every literal below was mapped to its nearest step. */
-  --fs-2xs: 0.65rem;
-  --fs-xs: 0.72rem;
-  --fs-sm: 0.8rem;
-  --fs-md: 0.875rem;
+  /* A 12px FLOOR (UAT, §170). CPYH asked for "a more modern interface", and
+     the clearest measurable cause was size, not style: at the 15px root these
+     three steps computed to 9.75px, 10.8px and 12px, so badges, axis labels,
+     table meta and every uppercase eyebrow sat below the 12px a screen reader
+     at arm's length — or a clinician on a tablet — can take in. 2xs and xs now
+     share the floor; sm and md move up one pixel each so the ladder keeps its
+     order. */
+  --fs-2xs: 0.8rem;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.8667rem;
+  --fs-md: 0.9333rem;
   --fs-lg: 0.95rem;
   /* EIGHTH STEP, added 2026-10-06 (§131.5). Not a new literal in the sense the
      note above forbids — it fills a MEASURED hole in the scale. Every other
@@ -207,6 +214,11 @@
      1.0625rem is 17px at the default root, a 1.118 step from lg, and it is the
      only size on the page between body and the topbar. */
   --fs-hd: 1.0625rem;
+  /* The logo lockup's subtitle, and nothing else (§170). The lockup is locked
+     (the Figma-derived sidebar branding) and is part of a mark, not text to be
+     read; raising --fs-2xs to the 12px floor wrapped it beside the caduceus, so
+     it keeps the old step's size under its own name. */
+  --fs-lockup: 0.65rem;
   --fs-xl: 1.25rem;
   --fs-2xl: 1.75rem;
 
@@ -306,6 +318,8 @@ body {
   line-height: 1.55;
 }
 a { color: inherit; text-decoration: none; }
+/* Inter's 700 next to 600 headings reads as a third weight; one bold (§170). */
+strong, b { font-weight: 600; }
 img { display: block; max-width: 100%; }
 button { cursor: pointer; font-family: inherit; }
 
@@ -342,15 +356,15 @@ button { cursor: pointer; font-family: inherit; }
 }
 .sidebar-brand-title {
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-xl);
   letter-spacing: 0.04em;
   line-height: 1.2;
 }
 .sidebar-brand-sub {
   color: var(--brand-gold);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-size: var(--fs-lockup);
+  font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 1.2;
 }
@@ -377,15 +391,18 @@ button { cursor: pointer; font-family: inherit; }
   background: rgba(255,255,255,.1);
   color: var(--text-sidebar-active);
 }
+/* THE ACTIVE PAGE AS A TINTED ROW WITH A GOLD EDGE (UAT, §170). It was a
+   solid gold block with a gold glow — the heaviest object on every screen,
+   heavier than any clinical finding, which is most of what made the shell read
+   as dated. The gold survives as the 3px edge (the same rule the decision zone
+   uses), the label goes white, and the row is a light tint of the sidebar. */
 .sidebar-link.active {
-  background: var(--brand-gold);
-  color: var(--brand-navy);
+  background: rgba(255,255,255,.12);
+  color: var(--text-sidebar-active);
   font-weight: 600;
-  /* The active item is the only saturated block on the column, so it should
-     sit ABOVE it rather than be inlaid into it. Tinted with the gold rather
-     than plain black, which would grey the edge. */
-  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 4px 10px rgba(245,197,24,.22);
+  box-shadow: inset 3px 0 0 var(--brand-gold);
 }
+.sidebar-link.active .sidebar-icon { color: var(--brand-gold); }
 .sidebar-icon { display: flex; align-items: center; }
 
 /* ── Main Area ─────────────────────────────────────────────────────────────────── */
@@ -427,7 +444,7 @@ button { cursor: pointer; font-family: inherit; }
 .topbar-title {
   margin: 0;
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
   /* Same optical correction as .card-title, one step stronger because this is
      the largest string on the page outside a stat value. Display-size text set
      at default tracking looks loose; the correction is what makes a heading
@@ -447,7 +464,7 @@ button { cursor: pointer; font-family: inherit; }
 }
 .topbar-role-name {
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 .topbar-theme-btn {
@@ -492,7 +509,7 @@ button { cursor: pointer; font-family: inherit; }
   background: var(--brand-navy);
   color: #fff;
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -517,7 +534,7 @@ button { cursor: pointer; font-family: inherit; }
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--border);
 }
-.user-dropdown-name { font-weight: 700; font-size: var(--fs-md); margin: 0; }
+.user-dropdown-name { font-weight: 600; font-size: var(--fs-md); margin: 0; }
 .user-dropdown-role { font-size: var(--fs-sm); color: var(--text-muted); margin: 2px 0 0; }
 .user-dropdown-item {
   display: flex;
@@ -564,7 +581,7 @@ button { cursor: pointer; font-family: inherit; }
   /* --fs-hd, not --fs-lg: see the type-scale note. A card heading 8% larger
      than its own body text is not a heading. */
   font-size: var(--fs-hd);
-  font-weight: 650;
+  font-weight: 600;
   /* Without it a semibold heading sits at the same optical density as the
      0.875rem prose beneath it. */
   letter-spacing: -0.011em;
@@ -779,7 +796,7 @@ label:has(> input[type='radio']) {
 }
 .stat-tile-value {
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 6px;
   color: var(--text);
 }
@@ -803,7 +820,7 @@ label:has(> input[type='radio']) {
   padding-left: 18px;
   position: relative;
 }
-.role-note li::before { position: absolute; left: 0; font-weight: 700; }
+.role-note li::before { position: absolute; left: 0; font-weight: 600; }
 .role-can::before { content: '+'; color: var(--risk-low); }
 .role-cannot::before { content: '–'; color: var(--text-muted); }
 .role-cannot { color: var(--text-muted); }
@@ -841,7 +858,7 @@ label:has(> input[type='radio']) {
 .quick-chip:hover { border-color: var(--brand-navy); background: var(--bg); }
 .quick-chip-n {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   background: var(--bg);
   border-radius: 999px;
@@ -869,7 +886,7 @@ label:has(> input[type='radio']) {
 .quick-list-meta { color: var(--text-muted); font-size: var(--fs-sm); flex: 1; }
 .quick-list-score {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -982,7 +999,7 @@ label:has(> input[type='radio']) {
 }
 .risk-hero-level {
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   margin: 6px 0;
   line-height: 1.15;
 }
@@ -1015,7 +1032,7 @@ label:has(> input[type='radio']) {
 [data-theme="dark"] .risk-hero-stat { background: rgba(255,255,255,0.06); }
 .risk-hero-stat-val {
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--text);
 }
@@ -1078,7 +1095,7 @@ label:has(> input[type='radio']) {
 
 .cohort-profile-head {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -1124,7 +1141,7 @@ label:has(> input[type='radio']) {
 }
 .cohort-profile-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .cohort-profile-table .muted { color: var(--text-muted); }
-.cohort-profile-table .delta { font-weight: 700; }
+.cohort-profile-table .delta { font-weight: 600; }
 /* Direction is carried by the SIGN; colour only reinforces it, so a colour-blind
    reader loses nothing.
    Qualified by the table class deliberately: a bare `.delta--up` is one class and
@@ -1169,7 +1186,7 @@ label:has(> input[type='radio']) {
 .reason-col--against { border-left-color: var(--risk-low); }
 .reason-col-head {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -1190,7 +1207,7 @@ label:has(> input[type='radio']) {
   margin-left: 10px;
   vertical-align: middle;
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 3px 8px;
@@ -1321,7 +1338,7 @@ label:has(> input[type='radio']) {
   left: 50%;
   transform: translateX(-50%);
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text);
@@ -1472,7 +1489,7 @@ label:has(> input[type='radio']) {
 }
 .bm-aside-count {
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--brand-navy);
 }
@@ -2120,7 +2137,7 @@ label:has(> input[type='radio']) {
 }
 .trend-cell-vals { font-size: var(--fs-xs); color: var(--text-muted); }
 .trend-cell-vals b { color: var(--text); }
-.trend-cell-delta { font-size: var(--fs-xs); font-weight: 700; }
+.trend-cell-delta { font-size: var(--fs-xs); font-weight: 600; }
 
 /* An active Activity Log filter that has no control of its own — set by
    clicking a staff row or picking an athlete. Clicking the chip removes it. */
@@ -2186,7 +2203,7 @@ label:has(> input[type='radio']) {
   background: var(--brand-navy);
   color: #fff;
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
 }
 [data-theme='dark'] .cohort-filters-count { background: var(--brand-gold); color: var(--brand-navy); }
 .cohort-filters-chips {
@@ -2218,7 +2235,7 @@ label:has(> input[type='radio']) {
   background: none;
   padding: 0;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   cursor: pointer;
   text-align: left;
@@ -2235,7 +2252,7 @@ tr.is-selected-actor { background: var(--bg); }
 .search-hit {
   background: transparent;
   color: var(--brand-navy);
-  font-weight: 700;
+  font-weight: 600;
   padding: 0;
 }
 .athlete-row.active .search-hit { color: inherit; }
@@ -2353,7 +2370,7 @@ tr.is-selected-actor { background: var(--bg); }
 .medical-empty-hero-title {
   margin: 0;
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 600;
 }
 .medical-empty-hero-hint {
   margin: 0;
@@ -2498,7 +2515,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
   display: grid;
   place-items: center;
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
   flex-shrink: 0;
   letter-spacing: 0.02em;
 }
@@ -2542,7 +2559,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 .coach-suggest-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
 .coach-suggest-item.is-primary { border-color: color-mix(in srgb, var(--brand-gold) 45%, var(--border)); background: color-mix(in srgb, var(--brand-gold) 8%, transparent); }
 .coach-suggest-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.coach-suggest-region { font-size: var(--fs-lg); font-weight: 700; }
+.coach-suggest-region { font-size: var(--fs-lg); font-weight: 600; }
 .coach-suggest-magnitude { margin: 0 0 6px; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.5; }
 .coach-suggest-action { margin: 0; font-size: var(--fs-md); line-height: 1.5; }
 /* Affected-athlete chips — turn the suggestion into a triage list: each name
@@ -2585,7 +2602,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
   font-size: var(--fs-lg);
 }
 .screening-alert--mod .screening-alert-icon { background: var(--risk-mod); }
-.screening-alert-title { font-weight: 700; font-size: var(--fs-lg); }
+.screening-alert-title { font-weight: 600; font-size: var(--fs-lg); }
 .screening-alert-sub { font-size: var(--fs-sm); color: var(--text-muted); margin-top: 2px; }
 .screening-alert-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .screening-alert-item {
@@ -2598,7 +2615,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 }
 .screening-alert-item.is-critical { border-color: var(--risk-high); }
 .screening-chip {
-  font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase;
+  font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase;
   padding: 2px 8px; border-radius: 999px; color: #fff;
 }
 .screening-chip--watch { background: var(--risk-mod); }
@@ -2758,6 +2775,9 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: var(--r-md); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
+/* Clears the sticky topbar when AthleteSearchSelect lifts itself above a
+   phone keyboard (§170). */
+.combobox { scroll-margin-top: calc(var(--topbar-height) + var(--sp-sm)); }
 .combobox-option {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 8px 10px; border-radius: var(--r-sm); cursor: pointer;
@@ -2784,7 +2804,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 /* ── Screening detail (subitem table / posture) — shared by the import preview
    AND the athlete/medical/coach dashboard cards, so it's not "pdf-" scoped. ── */
 .screening-block-h {
-  font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--text); margin-bottom: 8px; padding-bottom: 4px;
   border-bottom: 1px solid var(--border);
 }
@@ -2861,14 +2881,14 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 .login-tagline {
   color: #fff;
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   margin: 0 0 18px;
 }
 .login-org {
   color: var(--brand-gold);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   margin: 0 0 6px;
 }
@@ -2889,7 +2909,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 .login-form-wrap { width: 100%; }
 .login-heading {
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 6px;
   color: #1a2533;
 }
@@ -2979,7 +2999,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 .password-rules span[aria-hidden] {
   display: inline-block;
   width: 1em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ── Tables ─────────────────────────────────────────────────────────────────── */
@@ -2988,7 +3008,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 /* Compact key that explains a table's colour/number columns without prior context. */
 .table-legend { display: grid; gap: 4px 18px; margin: 12px 0 0; font-size: var(--fs-xs); color: var(--text-muted); }
 .table-legend > div { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
-.table-legend dt { font-weight: 700; color: var(--text); flex: 0 0 auto; }
+.table-legend dt { font-weight: 600; color: var(--text); flex: 0 0 auto; }
 .table-legend dt::after { content: '—'; margin-left: 6px; color: var(--text-muted); font-weight: 400; }
 .table-legend dd { margin: 0; }
 
@@ -3061,7 +3081,7 @@ tbody tr:hover { background: var(--bg); }
 .screening-strip-marker--ok    { background: var(--risk-low); }
 .screening-strip-marker--watch { background: var(--risk-moderate); }
 .screening-strip-marker--high  { background: var(--risk-high); }
-.screening-strip-value { font-size: var(--fs-md); font-weight: 700; text-align: right; display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
+.screening-strip-value { font-size: var(--fs-md); font-weight: 600; text-align: right; display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
 .screening-strip-band { font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .screening-strip-legend {
   display: flex; flex-wrap: wrap; gap: 16px;
@@ -3100,10 +3120,10 @@ tbody tr:hover { background: var(--bg); }
    above stays the loudest thing on the page. */
 .band-override { margin: -12px 0 20px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg-card); }
 .band-override-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-.band-override-title { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 4px; }
+.band-override-title { font-size: var(--fs-lg); font-weight: 600; margin: 0 0 4px; }
 .band-override-help { margin: 0; max-width: 68ch; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-muted); }
 /* Provenance pill — system's number or a person's? — answered before any edit. */
-.band-override-source { flex-shrink: 0; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.03em; color: var(--text-muted); background: var(--bg); }
+.band-override-source { flex-shrink: 0; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.03em; color: var(--text-muted); background: var(--bg); }
 .band-override-source--manual { border-color: var(--risk-moderate); color: var(--risk-moderate-ink); background: var(--risk-moderate-bg); }
 [data-theme="dark"] .band-override-source--manual { color: #f0c060; }
 
@@ -3127,14 +3147,14 @@ tbody tr:hover { background: var(--bg); }
 .band-choice--mod  .band-choice-dot { background: var(--risk-moderate); }
 .band-choice--high .band-choice-dot { background: var(--risk-high); }
 .band-choice-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-.band-choice-label { font-size: var(--fs-md); font-weight: 700; line-height: 1.2; }
+.band-choice-label { font-size: var(--fs-md); font-weight: 600; line-height: 1.2; }
 .band-choice--low  .band-choice-label { color: var(--risk-low); }
 .band-choice--mod  .band-choice-label { color: var(--risk-moderate-ink); }
 .band-choice--high .band-choice-label { color: var(--risk-high); }
 [data-theme="dark"] .band-choice--mod .band-choice-label { color: #f0c060; }
 .band-choice-action { font-size: var(--fs-xs); line-height: 1.4; color: var(--text-muted); }
 .band-choice-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-.band-choice-tag { padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--r-xs); font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--text-muted); background: var(--bg); }
+.band-choice-tag { padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--r-xs); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--text-muted); background: var(--bg); }
 .band-choice-tag--current { border-color: var(--text-muted); color: var(--bg-card); background: var(--text-muted); }
 
 /* Inline justification — replaces window.prompt() so the picked option stays
@@ -3167,7 +3187,7 @@ tbody tr:hover { background: var(--bg); }
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 8px;
 }
-.focus-block-region { font-size: var(--fs-md); font-weight: 700; }
+.focus-block-region { font-size: var(--fs-md); font-weight: 600; }
 .focus-exercises { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .focus-exercises li {
   display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
@@ -3198,7 +3218,7 @@ tbody tr:hover { background: var(--bg); }
   .pdf-queue-body { grid-template-columns: 1fr; }
 }
 .pdf-status {
-  font-size: var(--fs-xs); font-weight: 700;
+  font-size: var(--fs-xs); font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.05em;
   border-radius: 999px;
   padding: 3px 10px;
@@ -3292,7 +3312,7 @@ textarea:focus-visible,
 }
 .dotplot-value {
   width: 46px; flex-shrink: 0; text-align: right;
-  font-weight: 700; font-size: var(--fs-md); font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: var(--fs-md); font-variant-numeric: tabular-nums;
 }
 .dotplot-axis {
   position: relative; height: 16px;
@@ -3385,7 +3405,7 @@ textarea:focus-visible,
   display: flex; align-items: center; justify-content: center; min-height: 0;
 }
 .periodchart-ribbon-col > span em {
-  font-style: normal; font-size: var(--fs-2xs); font-weight: 700;
+  font-style: normal; font-size: var(--fs-2xs); font-weight: 600;
   color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 }
 /* Same idiom as .periodchart-empty above — a dashed outline, not a fill. A
@@ -3422,7 +3442,7 @@ textarea:focus-visible,
 }
 .periodchart-stack > span { display: flex; align-items: center; justify-content: center; min-height: 0; }
 .periodchart-stack > span em {
-  font-style: normal; font-size: var(--fs-2xs); font-weight: 700;
+  font-style: normal; font-size: var(--fs-2xs); font-weight: 600;
   color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   font-variant-numeric: tabular-nums;
 }
@@ -3447,7 +3467,7 @@ textarea:focus-visible,
    legible where it crosses a filled column. */
 .periodchart-scoredot em {
   position: absolute; left: 50%; top: -4px; transform: translate(-50%, -100%);
-  font-style: normal; font-size: var(--fs-2xs); font-weight: 700;
+  font-style: normal; font-size: var(--fs-2xs); font-weight: 600;
   color: var(--chart-line); font-variant-numeric: tabular-nums; white-space: nowrap;
   background: var(--bg-card); border-radius: var(--r-xs); padding: 0 3px;
 }
@@ -3464,7 +3484,7 @@ textarea:focus-visible,
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .periodchart-xaxis > span em {
-  display: block; font-style: normal; font-weight: 700;
+  display: block; font-style: normal; font-weight: 600;
   font-size: var(--fs-xs); color: var(--text); font-variant-numeric: tabular-nums;
 }
 
@@ -3502,9 +3522,9 @@ textarea:focus-visible,
 /* ── Ring: one proportion ────────────────────────────────────────────────── */
 .ring { text-align: center; flex-shrink: 0; }
 .ring svg { display: block; }
-.ring-value { font-size: 30px; font-weight: 700; fill: var(--text); }
+.ring-value { font-size: 30px; font-weight: 600; fill: var(--text); }
 .ring-total { font-size: 13px; fill: var(--text-muted); }
-.ring-label { font-size: var(--fs-sm); font-weight: 700; margin-top: 6px; }
+.ring-label { font-size: var(--fs-sm); font-weight: 600; margin-top: 6px; }
 .ring-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
 
 /* ── DivergingBar: two opposed counts from a shared centre ────────────────── */
@@ -3520,7 +3540,7 @@ textarea:focus-visible,
 }
 .diverge-track > span { display: block; border-radius: var(--r-xs); }
 .diverge-axis { width: 2px; height: 38px; background: var(--border); flex-shrink: 0; }
-.diverge-count { font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.diverge-count { font-size: var(--fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
 .diverge-legend {
   display: flex; justify-content: space-between; gap: 12px;
   margin-top: 8px; font-size: var(--fs-sm);
@@ -3556,9 +3576,9 @@ textarea:focus-visible,
 .verdict-stats > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .verdict-stat-label {
   font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--text-muted); font-weight: 700;
+  color: var(--text-muted); font-weight: 600;
 }
-.verdict-stat-value { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.verdict-stat-value { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .verdict-stat-hint { font-size: var(--fs-xs); color: var(--text-muted); }
 
 /* ── PeriodChart, few-periods layout: one full-width row per period ────────────
@@ -3584,7 +3604,7 @@ textarea:focus-visible,
 .periodrow-unit { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 400; }
 .periodrow-line {
   width: 62px; flex-shrink: 0; text-align: right;
-  font-size: var(--fs-lg); font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: var(--fs-lg); font-weight: 600; font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 640px) {
@@ -3611,7 +3631,7 @@ textarea:focus-visible,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 6px;
   border-bottom: none;
   text-align: center;
@@ -3632,7 +3652,7 @@ textarea:focus-visible,
   text-align: center;
   padding: 9px 6px;
   border-radius: var(--r-sm);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   /* Cell backgrounds are saturated status colours, so the text on them cannot
      follow --text — that would go dark-on-dark in dark mode over the same green.
@@ -3664,12 +3684,12 @@ textarea:focus-visible,
 .single-period-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .single-period-label {
   font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--text-muted); font-weight: 700;
+  color: var(--text-muted); font-weight: 600;
 }
-.single-period-value { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.single-period-value { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .single-period-unit { font-size: var(--fs-md); font-weight: 400; color: var(--text-muted); }
 .single-period-line { text-align: right; }
-.single-period-line-val { font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.single-period-line-val { font-size: var(--fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
 .single-period-line-lbl { font-size: var(--fs-xs); color: var(--text-muted); }
 .single-period-bar {
   display: flex; height: 26px; margin-top: 14px;
@@ -3771,7 +3791,7 @@ textarea:focus-visible,
 .histogram-bar:hover { background: var(--series-1); }
 .histogram-n {
   position: absolute; top: -14px; left: 0; right: 0;
-  text-align: center; font-size: var(--fs-2xs); font-weight: 700; color: var(--text-muted);
+  text-align: center; font-size: var(--fs-2xs); font-weight: 600; color: var(--text-muted);
 }
 .histogram-marker {
   position: absolute; top: -4px; bottom: 0; width: 0;
@@ -3795,7 +3815,7 @@ textarea:focus-visible,
    but is still MADE of quarters. */
 .single-period-comp { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .single-period-comp-head {
-  font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase;
+  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 10px;
 }
 
@@ -3831,7 +3851,7 @@ textarea:focus-visible,
 }
 .mdelta-head {
   font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--text-muted); font-weight: 700;
+  color: var(--text-muted); font-weight: 600;
   padding-bottom: 8px; margin-bottom: 4px;
   border-bottom: 1px solid var(--border);
 }
@@ -3859,7 +3879,7 @@ textarea:focus-visible,
 }
 .mdelta-bar { position: absolute; top: 4px; bottom: 4px; border-radius: var(--r-xs); min-width: 2px; }
 .mdelta-num {
-  text-align: right; font-weight: 700; font-size: var(--fs-md);
+  text-align: right; font-weight: 600; font-size: var(--fs-md);
   font-variant-numeric: tabular-nums;
 }
 .mdelta-dir { font-size: var(--fs-sm); color: var(--text-muted); }
@@ -3911,7 +3931,7 @@ textarea:focus-visible,
 .viz-tip-name { font-weight: 600; }
 .viz-tip-chip {
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
   /* --text-dim is declared nowhere, so #6b7a8d was the value in both themes —
@@ -3964,7 +3984,7 @@ textarea:focus-visible,
    threshold is still an assumed one. */
 .trend-cell-verdict {
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 2px;
@@ -4042,7 +4062,7 @@ textarea:focus-visible,
 }
 .prescription-day-head {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -4087,7 +4107,7 @@ textarea:focus-visible,
 .headline-score-value {
   /* Clamped so it dominates on a desktop without overflowing a phone. */
   font-size: clamp(2.2rem, 5vw, 3.1rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
   color: var(--brand-navy);
   margin: 2px 0 2px;
@@ -4218,7 +4238,7 @@ textarea:focus-visible,
    the same colour twice with a border between. Ink tokens, not fill tokens:
    these sit ON the tinted entry, which is the --risk-*-ink role (§120). */
 .decision-band {
-  font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase;
+  font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.04em; white-space: nowrap;
 }
 .decision-band--red { color: var(--risk-high); }
@@ -4239,7 +4259,7 @@ textarea:focus-visible,
 /* The picked state must not be colour alone (WCAG 1.4.1): the button also
    carries aria-pressed, and the border weight changes. */
 .compare-picker .is-picked {
-  border-color: var(--brand-navy); border-width: 2px; font-weight: 700;
+  border-color: var(--brand-navy); border-width: 2px; font-weight: 600;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -4358,7 +4378,7 @@ textarea:focus-visible,
 .section-head-title {
   margin: 0;
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   /* Wide tracking is what makes a short uppercase string read as a label rather
      than as shouting. */
@@ -4513,7 +4533,7 @@ textarea:focus-visible,
 .sport-band-count {
   display: block;
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -4637,6 +4657,11 @@ textarea:focus-visible,
   text-decoration: none;
 }
 .sport-shortlist-row:hover { background: var(--bg); }
+/* At 320px (WCAG 1.4.10's 400% zoom) the name, the meta and the score pill no
+   longer fit one line once §170 raised the small type steps: verify:layout
+   measured the page at 330 > 320. The row wraps instead of pushing the page. */
+.sport-shortlist-row { flex-wrap: wrap; }
+.sport-shortlist-row .quick-list-meta { min-width: 0; overflow-wrap: anywhere; }
 .sport-shortlist-row:hover .quick-list-name { text-decoration: underline; }
 
 /* ── Coach · availability + squad hotspots (§124, 2026-10-06) ────────────────
@@ -4670,7 +4695,7 @@ textarea:focus-visible,
 }
 .coach-avail-n {
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -4892,7 +4917,7 @@ textarea:focus-visible,
      The emphasis was already a third channel: the zone is tinted at 0.55 against
      its neighbours 0.25 AND carries an inset border. Weight plus those two is
      enough, and --text is legible on every zone in both themes. */
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -4993,7 +5018,7 @@ textarea:focus-visible,
   color: var(--text-muted);
   font: inherit;
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   font-style: italic;
   line-height: 1;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
@@ -5045,7 +5070,7 @@ textarea:focus-visible,
   display: block;
   margin-bottom: var(--sp-xs);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text);
@@ -5188,7 +5213,7 @@ textarea:focus-visible,
   font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--text-muted); font-weight: 600;
 }
-.risk-status-chip { font-size: var(--fs-md); font-weight: 700; }
+.risk-status-chip { font-size: var(--fs-md); font-weight: 600; }
 .risk-status-index { font-size: var(--fs-sm); color: var(--text-muted); }
 .risk-status-why {
   margin: var(--sp-xs) 0 0; padding-left: var(--sp-lg);
@@ -5243,6 +5268,24 @@ textarea:focus-visible,
   border-top: 3px solid var(--brand-gold);
 }
 .decision-zone .card { box-shadow: var(--shadow-md); }
+/* Reached by the "Go to the decision" link in the hero (UAT C5, §170). The
+   margin clears the sticky topbar AND the back bar beneath it, or the jump
+   lands with the card's heading hidden under them. */
+.decision-zone,
+.jump-target { scroll-margin-top: calc(var(--topbar-height) + 64px); }
+.roster-search { display: block; max-width: 420px; margin: 0 0 var(--sp-md); }
+.roster-search input { width: 100%; }
+.radar-side { margin: var(--sp-sm) 0 0; font-size: var(--fs-sm); line-height: 1.5; }
+.radar-more { margin: var(--sp-xs) 0 0; font-size: var(--fs-sm); }
+.radar-note { margin: var(--sp-sm) 0 0; font-size: var(--fs-sm); line-height: 1.5; }
+.roster-note { font-size: var(--fs-sm); margin: 0 0 var(--sp-md); }
+.badge-gap { margin-left: var(--sp-sm); }
+.decision-zone .band-override + .card { margin-top: var(--sp-lg); }
+.jump-link {
+  font-weight: 600; white-space: nowrap; color: var(--chart-line);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.jump-link:hover { text-decoration-thickness: 2px; }
 /* The eyebrow sits ON the rule, so the heading and the boundary read as one
    mark rather than two competing ones. */
 .decision-zone .section-head { margin-top: 0; }

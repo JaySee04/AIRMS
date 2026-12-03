@@ -23,6 +23,8 @@ import BackBar from '@/components/layout/BackBar';
 import { MuscleEntry } from '@/lib/risk';
 import { computeBodyPartAlerts, AthleteRisks, BodyRegion, RADAR_LABELS, highThresholdsFor, riskRadarSeries } from '@/lib/screeningAlerts';
 import { getInitials } from '@/lib/name';
+import { narrowBySearch } from '@/lib/athleteSearch';
+import JumpLink from '@/components/ui/JumpLink';
 import { readinessBreakdown, bandFor, type ReadinessBand } from '@/lib/readiness';
 import { squadFlags as squadFlagsOf, squadSubitems as squadSubitemsOf } from '@/lib/squadFigure';
 // The RISK band vocabulary, kept apart from this file's READINESS bands below
@@ -41,6 +43,14 @@ import ScreeningDatePicker, { FullScreening } from '@/components/dashboard/Scree
 // Heavy client-only visuals — split out so the roster shell paints first.
 const BodyMap = dynamic(() => import('@/components/dashboard/BodyMap'), { ssr: false, loading: () => <div style={{ minHeight: 300 }} /> });
 const RiskRadar = dynamic(() => import('@/components/dashboard/RiskRadar'), { ssr: false, loading: () => <div style={{ height: 300 }} /> });
+
+// The recall states that put an athlete on the "Due for screening" list (§170),
+// in the order a coach chases them: a first assessment before a call-back.
+const DUE = {
+  never: { rank: 0, label: 'Never screened', badge: 'badge-neutral' },
+  overdue: { rank: 1, label: 'Overdue', badge: 'badge-high' },
+  'due-soon': { rank: 2, label: 'Due soon', badge: 'badge-moderate' },
+} as const;
 
 interface ReadinessRow {
   athleteId: string;
@@ -143,6 +153,9 @@ export default function CoachDashboard() {
   const [filterProgramme, setFilterProgramme] = useState('');
   const [filterGender, setFilterGender] = useState('');
   const [filterDiscipline, setFilterDiscipline] = useState('');
+  // Finds a person in the table; it does not define the squad, so the counts
+  // above it ignore it (the medical rail's rule, §169).
+  const [rosterQuery, setRosterQuery] = useState('');
 
   // Selected athlete → read-only detail view. `picked` is a PAST screening the
   // coach chose to view (null = the athlete's latest/live data).
@@ -257,19 +270,26 @@ export default function CoachDashboard() {
   // payload the whole time (toIndicator ships recallState and
   // screeningAgeDays); it was simply never drawn. Same argument §33b used to
   // put staleness on the athlete's hero, applied to the reader who acts on it.
+  //
+  // WHO IS DUE, BY NAME (UAT K4, TSH, §170). Asked "which athletes have not
+  // been screened yet, or are due for a new screening — how many?", the coach
+  // could not find it: the counts sat in a grey footnote and a card subtitle,
+  // and the names only as a tag inside a table that scrolls sideways on a
+  // phone. ONE list, and the counts are taken from it, so the "Due for
+  // screening" card and the breakdown's subtitle cannot disagree.
+  // `never` covers both the recall state the backend assigns and an athlete
+  // with no screening row at all — for a coach chasing people in, those are the
+  // same errand.
+  const dueForScreening = useMemo(() => classified
+    .flatMap(({ row }) => {
+      const due = DUE[(row.screening ? row.screening.recallState : 'never') as keyof typeof DUE];
+      return due ? [{ row, due }] : [];
+    })
+    .sort((a, b) => a.due.rank - b.due.rank || a.row.name.localeCompare(b.row.name)), [classified]);
   const recall = useMemo(() => {
-    const out = { overdue: 0, dueSoon: 0, never: 0 };
-    classified.forEach(({ row }) => {
-      const st = row.screening?.recallState;
-      if (st === 'overdue') out.overdue += 1;
-      else if (st === 'due-soon') out.dueSoon += 1;
-      // `never` covers both: the recall state the backend assigns, and an
-      // athlete with no screening row at all — for a coach chasing people in,
-      // those are the same errand.
-      else if (st === 'never' || !row.screening) out.never += 1;
-    });
-    return out;
-  }, [classified]);
+    const n = (state: (typeof DUE)[keyof typeof DUE]) => dueForScreening.filter((x) => x.due === state).length;
+    return { never: n(DUE.never), overdue: n(DUE.overdue), dueSoon: n(DUE['due-soon']) };
+  }, [dueForScreening]);
 
   // The noise floor the arrows judge against. Comes from the server so this view
   // and the institution's change chart cannot disagree about whether a move is
@@ -375,6 +395,11 @@ export default function CoachDashboard() {
         return { row, band, reason };
       }),
     [classified],
+  );
+
+  const tableRows = useMemo(
+    () => narrowBySearch(classified, (x) => x.row, rosterQuery),
+    [classified, rosterQuery],
   );
 
 
@@ -646,7 +671,15 @@ export default function CoachDashboard() {
               <>
                 {data?.sport ? `${data.sport} · ` : ''}
                 {squadScreened} of {total} screened
-                {counts.unscored > 0 && ` · ${counts.unscored} never screened`}
+                {/* UAT K4 (§170): on a phone the list sat ~5,000px down this page.
+                    ONE number, which includes the never-screened: printing both
+                    beside each other read as two groups to add up. */}
+                {dueForScreening.length > 0 && (
+                  <>
+                    {' · '}
+                    <JumpLink to="due-for-screening">{dueForScreening.length} need a screening ↓</JumpLink>
+                  </>
+                )}
               </>
             )}
             info={(
@@ -917,6 +950,15 @@ export default function CoachDashboard() {
                 </button>
               )}
             </div>
+            {/* UAT (TSH, Athletics, §170): the event filter appears only when the
+                squad has events on record, so for a squad with none it simply
+                was not there and nothing said why. */}
+            {!squadHasEvents && (
+              <p className="text-muted roster-note">
+                No events are recorded for your squad, so it cannot be split by event yet.
+                Medical staff add an athlete&rsquo;s events on their record.
+              </p>
+            )}
 
             {total === 0 ? (
               <div className="empty-state">
@@ -1062,6 +1104,41 @@ export default function CoachDashboard() {
         </div>
       )}
 
+      {data?.sport && total > 0 && (
+        <div className="card jump-target" id="due-for-screening" style={{ marginBottom: 20 }}>
+          <CardHead
+            title={`Due for screening (${dueForScreening.length})`}
+            sub={`${recall.never} never screened · ${recall.overdue} overdue · ${recall.dueSoon} due soon`}
+          />
+          {dueForScreening.length === 0 ? (
+            <p className="text-muted" style={{ margin: 0 }}>
+              Every athlete in this view has a current screening.
+            </p>
+          ) : (
+            <div>
+              {dueForScreening.map(({ row, due }) => (
+                <button key={row.athleteId} type="button" className="athlete-row" onClick={() => setSelectedId(row.athleteId)} style={{ width: '100%' }}>
+                  <span className="athlete-row-avatar">{getInitials(row.name)}</span>
+                  <span className="athlete-row-info">
+                    <span className="athlete-row-name">
+                      {row.name}
+                      <span className={`${due.badge} badge-gap`}>{due.label}</span>
+                    </span>
+                    <span className="athlete-row-meta">
+                      {due.rank === 0
+                        ? 'Needs a first screening'
+                        : typeof row.screening?.screeningAgeDays === 'number'
+                          ? `Last screened ${row.screening.screeningAgeDays} days ago`
+                          : 'Last screening is out of date'}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <SectionHeading note="The squad athlete by athlete, and the detail behind the summary above">
         The roster
       </SectionHeading>
@@ -1176,6 +1253,21 @@ export default function CoachDashboard() {
               <span className="card-sub">Highest concern first · select one to view their screening</span>
             </div>
           </div>
+          <label className="roster-search">
+            <span className="sr-only">Find an athlete</span>
+            <input
+              type="search"
+              value={rosterQuery}
+              onChange={(e) => setRosterQuery(e.target.value)}
+              placeholder="Find an athlete: any part of a name, or IC"
+              autoComplete="off"
+            />
+          </label>
+          {rosterQuery.trim() && tableRows.length === 0 && (
+            <p className="text-muted roster-note">
+              No athlete in this view matches &ldquo;{rosterQuery.trim()}&rdquo;.
+            </p>
+          )}
           <div className="table-wrap">
             <table>
               <thead>
@@ -1189,7 +1281,7 @@ export default function CoachDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {classified.map(({ row, band, screening, worst }) => (
+                {tableRows.map(({ row, band, screening, worst }) => (
                   <tr
                     key={row.athleteId}
                     className="row-link"

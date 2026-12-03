@@ -237,3 +237,15 @@ export function searchAthletes<T extends SearchableAthlete>(
     ambiguous: (nameCounts.get(normalise(athlete.name)) || 0) > 1,
   }));
 }
+
+/**
+ * Narrow a list to the items whose athlete matches `query`, KEEPING THE LIST'S
+ * OWN ORDER (§170). The coach's table sorts worst-first; a search that re-sorted
+ * by match score would quietly put a red athlete below a green one. A blank
+ * query returns the list unchanged.
+ */
+export function narrowBySearch<T>(items: T[], athleteOf: (item: T) => SearchableAthlete, query: string): T[] {
+  if (!query.trim()) return items;
+  const hit = new Set(searchAthletes(items.map(athleteOf), query).map((h) => h.athlete.athleteId));
+  return items.filter((item) => hit.has(athleteOf(item).athleteId));
+}

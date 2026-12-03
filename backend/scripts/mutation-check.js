@@ -660,6 +660,52 @@ const MUTATIONS = [
     replace: '      {false && (',
     test: 'src/app/pageWiring.test.ts',
   },
+  // UAT round 2 (DD §170).
+  {
+    guard: 'uat: the clinical response sits in the decision zone (C5)',
+    why: 'the instruction named one card while the first card beneath it was headed another',
+    pkg: 'frontend',
+    file: 'src/app/medical/dashboard/page.tsx',
+    find: '                <div className="decision-zone" id="clinical-decision">',
+    replace: '                <div className="decision-zone">',
+    test: 'src/app/pageWiring.test.ts',
+  },
+  {
+    guard: 'uat: the hero points to the HoloMotion Screening section (C3)',
+    why: 'the clinician needed showing where the biggest concern is answered',
+    pkg: 'frontend',
+    file: 'src/app/medical/dashboard/page.tsx',
+    find: '                      <JumpLink to="holomotion-screening">Full detail in HoloMotion Screening ↓</JumpLink>',
+    replace: '                      <span>Full detail in HoloMotion Screening</span>',
+    test: 'src/app/pageWiring.test.ts',
+  },
+  {
+    guard: 'uat: the coach sees who is due for screening by name (K4)',
+    why: 'the coach on a phone could not find how many athletes were due',
+    pkg: 'frontend',
+    file: 'src/app/coach/dashboard/page.tsx',
+    find: '              {dueForScreening.map(({ row, due }) => (',
+    replace: '              {[].map(({ row, due }) => (',
+    test: 'src/app/pageWiring.test.ts',
+  },
+  {
+    guard: 'uat: the coach roster table follows the search box',
+    why: 'the coach reported having to type an athlete\'s full name',
+    pkg: 'frontend',
+    file: 'src/app/coach/dashboard/page.tsx',
+    find: '                {tableRows.map(({ row, band, screening, worst }) => (',
+    replace: '                {classified.map(({ row, band, screening, worst }) => (',
+    test: 'src/app/pageWiring.test.ts',
+  },
+  {
+    guard: 'uat: the roster search actually narrows the list',
+    why: 'the wiring check above proves the table reads tableRows, not that the rows are filtered',
+    pkg: 'frontend',
+    file: 'src/lib/athleteSearch.ts',
+    find: '  return items.filter((item) => hit.has(athleteOf(item).athleteId));',
+    replace: '  return items;',
+    test: 'src/lib/athleteSearch.test.ts',
+  },
   {
     // §135. The rule globals.css states at the top of its --series-* block and
     // that three surfaces broke: "status hues must never stand in as a chart's

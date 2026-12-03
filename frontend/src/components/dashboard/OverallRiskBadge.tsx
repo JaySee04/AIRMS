@@ -10,6 +10,7 @@ import {
 } from '@/lib/bands';
 import { percentileFromRank } from '@/lib/rank';
 import { SMALL_COHORT } from '@/lib/shared/facts';
+import type { SymmetryRow } from '@/components/dashboard/ScreeningPanel';
 
 // Physical Fitness Subitem Score — 5 body regions × {romL,romR,stabL,stabR,sym}
 // (0–100, higher better). Extracted from the HoloMotion report, stored on the
@@ -58,6 +59,8 @@ export interface ScreeningIndicator {
   responseBy?: string | null;
   responseAt?: string | null;
   subitems?: Subitems | null;
+  /** Per-region left/right comparison, server-computed (utils/symmetry.js). */
+  lateralSymmetry?: SymmetryRow[] | null;
 }
 
 // A component this far below the group is worth naming even when no escalation

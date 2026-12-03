@@ -15743,3 +15743,67 @@ that imports can change them, that auto-overwrite is not a freeze, and how to pi
 Guarded by four component tests, five page-wiring checks (a correct component
 that a page stops passing the prop to passes every component test) and seven
 registered mutations.
+
+## 170. The other three UAT responses, and a lighter shell (2026-12-03, JC)
+
+Three more responses arrived after §169: NMJ (clinician, desktop, 2026-11-28),
+JTYL (clinician, tablet, 2026-12-01) and TSH (coach, phone, 2026-12-02). JC
+asked for every remaining finding to be fixed, including CPYH's "need a more
+modern interface", which §169 had set aside as not specific enough.
+
+**1. The instruction and the heading disagreed (C5, NMJ).** The hero said
+"record your own verdict in Clinical assessment below", and the first card
+below it was headed "Clinical response". The two are different acts — the
+override says the band is wrong, the response says what was done about a band
+that is right (§103) — and §128 had moved the override to the end of the
+record while leaving the response near the top. Its own comment still said
+"beneath the override (§107)". Both now sit together in the decision zone,
+override first; the sentence names each card by its heading, names the
+response only when the band is amber or red (the card does not exist
+otherwise), and links to the zone. JTYL, on a tablet, answered the same task
+"sport context?", which is the card that sat where a reader scrolling for the
+decision would land.
+
+**2. "Biggest concern" had no pointer (C3, CPYH).** The hero listed the
+indicators over their cutoff but not the weaker side, which lived only in the
+symmetry table several screens down. The hero now quotes the region with the
+largest left–right gap from the server's own `lateralSymmetry` (nothing is
+quoted below its BALANCED_WITHIN of 3) and links to the HoloMotion Screening
+section.
+
+**3. The coach could not find who was due for screening (K4, TSH).** The
+counts sat in a grey footnote and a card subtitle; the names only as a tag in
+a table that scrolls sideways on a phone, roughly 5,000px down the page. A
+"Due for screening" card now lists them by name — never screened first, then
+overdue, then due soon — counted from the same `recall` the subtitle uses, and
+the first card on the page links to it.
+
+**4. "Need to key in full name" (TSH).** The shared matcher already accepts
+part of any name in any order. The coach dashboard had no search at all, and
+the report page's picker opened its suggestions under a phone's keyboard, so
+typing the whole name and pressing Enter was the only path that visibly
+worked. The squad table gains a search box on the same matcher (it narrows the
+table, not the counts — §169's rule), and the picker lifts itself to the top of
+a narrow screen when focused.
+
+**5. Athletics could not be split by event (TSH).** The event filter appears
+only when the squad has events on record, and ISN's Athletics records carry
+none. The code cannot invent them: the coach is now told why the filter is
+missing and who adds events, and the event picker suggests the standard
+Athletics events.
+
+**6. A lighter shell (CPYH).** Measured before changing: at the 15px root,
+`--fs-2xs`/`--fs-xs`/`--fs-sm` computed to 9.75/10.8/12px, so badges, axis
+labels and every uppercase eyebrow were under a 12px reading floor; and the
+stylesheet used weights 400/500/600/650/700. The small steps now floor at 12px
+(sm and md up one pixel to keep the ladder ordered), every weight above 600 is
+600, and the active sidebar item is a tinted row with a gold edge instead of a
+solid gold block with a gold glow — the heaviest object on every screen. The
+logo's "INSTITUT SUKAN NEGARA" keeps its old size as a literal, because the
+lockup is locked and the floor wrapped it. Borders, radii, colours and layout
+are unchanged.
+
+Not done: the body figures stay 340px wide on a phone (§155 measured that
+size for touch targets); the jump link answers K4 without shrinking them.
+
+Guarded by four page-wiring checks, three `narrowBySearch` behaviour tests and five registered mutations. The in-page links go through `components/ui/JumpLink.tsx`, which scrolls without writing history, so Back still leaves a drill-down (§163).

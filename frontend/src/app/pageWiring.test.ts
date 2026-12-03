@@ -195,4 +195,32 @@ describe('the UAT fixes are wired into the pages that needed them', () => {
   it('Cohort Norms says so when nothing is pinned', () => {
     expect(code('admin/thresholds/page.tsx')).toMatch(/\{!pin && cohorts\.length > 0 && \(/);
   });
+
+  // UAT round 2 (DD §170).
+  it('the clinical response sits in the decision zone, after the assessment (C5)', () => {
+    const src = code('medical/dashboard/page.tsx');
+    const zone = src.indexOf('id="clinical-decision"');
+    const override = src.indexOf('<ClinicianBandOverride');
+    const response = src.indexOf('<EscalationResponse');
+    expect(zone).toBeGreaterThan(-1);
+    expect(override).toBeGreaterThan(zone);
+    expect(response).toBeGreaterThan(override);
+  });
+
+  it('the hero links to the HoloMotion Screening section it summarises (C3)', () => {
+    const src = code('medical/dashboard/page.tsx');
+    expect(src).toMatch(/<JumpLink to="holomotion-screening">/);
+    expect(src).toMatch(/id="holomotion-screening"/);
+  });
+
+  it('the coach can see who is due for screening, by name, from the top (K4)', () => {
+    const src = code('coach/dashboard/page.tsx');
+    expect(src).toMatch(/\{dueForScreening\.map\(/);
+    expect(src).toMatch(/<JumpLink to="due-for-screening">/);
+    expect(src).toMatch(/id="due-for-screening"/);
+  });
+
+  it('the coach roster table is narrowed by the shared search (TSH)', () => {
+    expect(code('coach/dashboard/page.tsx')).toMatch(/\{tableRows\.map\(/);
+  });
 });

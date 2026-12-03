@@ -99,8 +99,8 @@ cd backend; npm run coverage         # 82.4% statements / 72.3% branches (re-mea
                                      # a missing transitive dep (fs.realpath) before it would run.
 cd backend; npm run mutate           # BREAK each registered guard on purpose and prove its
                                      # test fails. A surviving mutation exits non-zero: the
-                                     # test is not testing what it claims. 158 guards across
-                                     # both packages. 153 are EXERCISED here; five are
+                                     # test is not testing what it claims. 163 guards across
+                                     # both packages. 158 are EXERCISED here; five are
                                      # listed with a `skip` because only a real browser
                                      # can see them — one is layout (jsdom computes none,
                                      # e2e 4l), three are HISTORY (jsdom's stub fires
@@ -834,7 +834,7 @@ cd backend; npx jest      # 76 suites / 1179 tests: cohorts, overallIndicator, p
                           # other suite. Static: it reads both files as text and never
                           # require()s the target, because several modules build a Sequelize
                           # instance at import time)
-cd frontend; npx jest     # 34 suites / 570 tests (the run is pinned to UTC by
+cd frontend; npx jest     # 34 suites / 577 tests (the run is pinned to UTC by
                           # jest.globalSetup.js - this machine sits IN the institution
                           # zone, which made the date tests pass for the wrong reason
                           # until mutation testing said so; see DD 62): lib/risk.ts, lib/screeningUploadStore.ts, bodymap-data/muscles.ts,
@@ -1866,7 +1866,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api
 4. **`Access denied for user 'root'@'localhost'`** during seed/boot means either the password is wrong or MySQL isn't running. Confirm with `Get-NetTCPConnection -LocalPort 3306`.
 5. **The prototype folder** `airms-prototype/` is the inherited HTML reference from prior students (Shewin, Keying). It is **not deployed**, but design copy and component layouts are cherry-picked from it. Don't delete it.
 6. **HoloMotion PDF rendering uses a `canvas` npm alias** → `@napi-rs/canvas` (prebuilt, declared in `backend/package.json`). Do **not** `npm install canvas` (node-canvas) — it needs a native compiler and fails on this Windows/Node setup. The alias is what lets `pdfjs` render the image-only HoloMotion PDFs. See [docs/DESIGN_DECISIONS.md §13](docs/DESIGN_DECISIONS.md).
-   **`pdfjs-dist` and `@napi-rs/canvas` are COUPLED — upgrade them TOGETHER or not at all** (2026-09-12, §82). Moving either one alone **segfaults** the render path: a hard native crash with no stack, not an exception you can catch. `pdfjs 6 + canvas 1.0.9` is the verified pair. pdfjs 6 also removed `doc.destroy()` — teardown is `loadingTask.destroy()`.
+   **`pdfjs-dist` and `@napi-rs/canvas` are COUPLED — upgrade them TOGETHER or not at all** (2026-09-12, §82). Moving either one alone **segfaults** the render path: a hard native crash with no stack, not an exception you can catch. `pdfjs-dist 6.5.438 + @napi-rs/canvas 1.2.1` is the verified pair (moved together 2026-12-03 and checked with the three commands below: both redaction boxes exact, `verify:textlayer` exact, `bodymap:proof` lit). pdfjs 6 also removed `doc.destroy()` — teardown is `loadingTask.destroy()`.
    **Verify any change to this pipeline against a real report**, because no unit test can see it:
    ```powershell
    cd backend; node scripts/verify-redaction.js scripts/samples/thung.pdf   # expect ocr {144,258,96,20}

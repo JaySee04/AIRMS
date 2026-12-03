@@ -35,6 +35,7 @@ import MarkedText from '@/components/ui/MarkedText';
 import { disciplinesForSport } from '@/lib/disciplines';
 import { getInitials } from '@/lib/name';
 import TagCombobox from '@/components/ui/TagCombobox';
+import JumpLink from '@/components/ui/JumpLink';
 // Band vocabulary and colours from the ONE generated source (DD 53/60), so the
 // roster summary cannot spell a band differently from the athlete's own page.
 import { BAND_BG, BAND_COLOR, BAND_GLYPH, BAND_LABEL, BAND_SHORT } from '@/lib/bands';
@@ -522,6 +523,18 @@ export default function MedicalDashboard() {
   // selected, else the athlete's latest live data. Identity fields keep using
   // selectedAthlete. `selectedAthlete && view` in the detail guard narrows view.
   const view = picked ?? selectedAthlete;
+
+  // THE WEAKER SIDE, IN THE HERO (UAT C3, CPYH, §170). Asked for the biggest
+  // concern and whether one side is weaker, the clinician could not tell where
+  // the record answers that until shown the HoloMotion Screening section. The
+  // radar list beside this already names the regions; the side lived only in
+  // the symmetry table far below. The largest gap is quoted here and the full
+  // table is one link away. Below BALANCED_WITHIN (3) the server already calls
+  // a region balanced, so nothing is invented for a small gap.
+  const sideFinding = useMemo(() => {
+    const rows = (view?.screening?.lateralSymmetry ?? []).filter((r) => r.weaker !== 'Balanced' && r.gap !== null);
+    return rows.length ? rows.reduce((a, b) => ((b.gap ?? 0) > (a.gap ?? 0) ? b : a)) : null;
+  }, [view]);
 
   return (
     <DashboardLayout allowedRoles={['medical']} requiredPermission="viewRecords" title="Medical Dashboard">
@@ -1171,36 +1184,40 @@ export default function MedicalDashboard() {
                         absence of a flag on this screening, not a clearance.
                       </p>
                     )}
+                    {sideFinding && (
+                      <p className="radar-side">
+                        <strong>Weaker side:</strong> {sideFinding.label},{' '}
+                        {sideFinding.weaker.toLowerCase()} side ({sideFinding.gap} points lower)
+                      </p>
+                    )}
+                    <p className="radar-more">
+                      <JumpLink to="holomotion-screening">Full detail in HoloMotion Screening ↓</JumpLink>
+                    </p>
                     {picked ? (
-                      <p className="text-muted" style={{ margin: '10px 0 0', fontSize: 'var(--fs-sm)', lineHeight: 1.5 }}>
+                      <p className="radar-note text-muted">
                         This is the screening selected above, not the athlete&apos;s current
                         position — switch back to the latest to record an assessment.
                       </p>
-                    ) : (
-                      <p className="text-muted" style={{ margin: '10px 0 0', fontSize: 'var(--fs-sm)', lineHeight: 1.5 }}>
-                        Record your own verdict in <strong>Clinical assessment</strong> below once
-                        you have examined the athlete.
+                    ) : selectedAthlete.screening?.screeningId ? (
+                      <p className="radar-note text-muted">
+                        {/* UAT C5 (NMJ, §170): this named "Clinical assessment" while the
+                            first card beneath it was headed "Clinical response". Both now
+                            sit together at the end, and each is named by its heading — the
+                            response only on amber/red, the only bands that render it. */}
+                        Once you have examined the athlete, set their status in{' '}
+                        <strong>Clinical assessment</strong>
+                        {['red', 'amber'].includes(selectedAthlete.screening.effectiveBand ?? '')
+                          ? <> and record what you did in <strong>Clinical response</strong>.</>
+                          : '.'}{' '}
+                        <JumpLink to="clinical-decision">Go to the decision ↓</JumpLink>
                       </p>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
               </div>
 
               <ScreeningDatePicker athleteId={selectedAthlete.athleteId} onPick={setPicked} />
-
-              {/* The AUDITED response, beneath the override (§107). Same rule:
-                  the latest screening only — you cannot answer history. */}
-              {!picked && selectedAthlete.screening?.screeningId && (
-                <EscalationResponse
-                  screeningId={selectedAthlete.screening.screeningId}
-                  band={selectedAthlete.screening.effectiveBand}
-                  outcome={selectedAthlete.screening.responseOutcome ?? null}
-                  by={selectedAthlete.screening.responseBy ?? null}
-                  at={selectedAthlete.screening.responseAt ?? null}
-                  onSaved={reloadSelectedAthlete}
-                />
-              )}
 
               {/* Watch toggle. Sits with the clinician's other affordances rather
                   than in the athlete rail, because a row there is itself a
@@ -1244,7 +1261,7 @@ export default function MedicalDashboard() {
               {/* HoloMotion screening — the athlete's latest report read
                   against its thresholds (gauges + indicator strips + muscle
                   flags), embedded here instead of a separate screening page. */}
-              <div style={{ marginTop: 20 }}>
+              <div style={{ marginTop: 20 }} id="holomotion-screening" className="jump-target">
                 {/* subitems live only on `.screening` (never duplicated onto
                     the flat athlete row), so they're merged in here. */}
                 <ScreeningPanel athlete={{ ...selectedAthlete, ...view, subitems: view.screening?.subitems }} showTrainingFocus={false} historical={!!picked} />
@@ -1298,7 +1315,7 @@ export default function MedicalDashboard() {
                   and the lifted surface carry it; the card's own title is the
                   heading. */}
               {!picked && selectedAthlete.screening?.screeningId && (
-                <div className="decision-zone">
+                <div className="decision-zone" id="clinical-decision">
                 <ClinicianBandOverride
                   screeningId={selectedAthlete.screening.screeningId}
                   systemBand={selectedAthlete.screening.overallBand}
@@ -1307,6 +1324,17 @@ export default function MedicalDashboard() {
                   overrideNote={selectedAthlete.screening.overrideNote}
                   overrideBy={selectedAthlete.screening.overrideBy}
                   overrideAt={selectedAthlete.screening.overrideAt}
+                  onSaved={reloadSelectedAthlete}
+                />
+                {/* The AUDITED response, beneath the override (§107). It had been
+                    left near the top when §128 moved the override to the end, so the
+                    page asked "what did you do?" before showing the screening. */}
+                <EscalationResponse
+                  screeningId={selectedAthlete.screening.screeningId}
+                  band={selectedAthlete.screening.effectiveBand}
+                  outcome={selectedAthlete.screening.responseOutcome ?? null}
+                  by={selectedAthlete.screening.responseBy ?? null}
+                  at={selectedAthlete.screening.responseAt ?? null}
                   onSaved={reloadSelectedAthlete}
                 />
                 </div>

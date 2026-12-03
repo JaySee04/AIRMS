@@ -20,6 +20,14 @@ export const SPORT_DISCIPLINES: Record<string, string[]> = {
   Tennis: RACKET_EVENTS,
   'Table Tennis': RACKET_EVENTS,
   Squash: RACKET_EVENTS,
+  // UAT (TSH, Athletics coach, §170): "for athletics sport need to specify with
+  // event". ISN's records carry no events for Athletics, so the squad could not
+  // be split; these seed the picker medical staff use to add them.
+  Athletics: [
+    'Sprints', 'Hurdles', 'Middle Distance', 'Long Distance', 'Race Walk',
+    'High Jump', 'Pole Vault', 'Long Jump', 'Triple Jump',
+    'Shot Put', 'Discus Throw', 'Hammer Throw', 'Javelin Throw', 'Combined Events',
+  ],
 };
 
 export function disciplinesForSport(sport: string | null | undefined): string[] {

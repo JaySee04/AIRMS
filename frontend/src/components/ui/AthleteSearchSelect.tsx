@@ -28,13 +28,14 @@ export default function AthleteSearchSelect({ athletes, onSelect, placeholder = 
   const [picked, setPicked] = useState<PickableAthlete | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const liftTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     }
     document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
+    return () => { document.removeEventListener('mousedown', onDoc); window.clearTimeout(liftTimer.current); };
   }, []);
 
   // Ranked by the shared matcher, so this box and the medical rail agree about
@@ -89,7 +90,20 @@ export default function AthleteSearchSelect({ athletes, onSelect, placeholder = 
             setActive(0);
             if (picked) { setPicked(null); onSelect(''); } // editing invalidates the pick
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setOpen(true);
+            // UAT (TSH, coach, phone, §170): "need to key in full name of
+            // athlete". On a phone the suggestions opened BELOW the box, under
+            // the on-screen keyboard, so only typing the whole name and pressing
+            // Enter visibly worked. Lift the box to the top once the keyboard is
+            // up — on a TOUCH screen only: a narrow desktop window has no
+            // keyboard to clear and should not jump.
+            if (window.matchMedia?.('(pointer: coarse)').matches) {
+              window.clearTimeout(liftTimer.current);
+              liftTimer.current = window.setTimeout(() => wrapRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' }), 300);
+            }
+          }}
+          onBlur={() => window.clearTimeout(liftTimer.current)}
           onKeyDown={onKeyDown}
         />
         {picked || input ? (

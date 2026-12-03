@@ -1,4 +1,4 @@
-import { searchAthletes, tokenise } from './athleteSearch';
+import { narrowBySearch, searchAthletes, tokenise } from './athleteSearch';
 
 // Shapes taken from the seeded roster, including the duplicate-name pairs that
 // actually exist on it.
@@ -152,5 +152,28 @@ describe('tokenise', () => {
   it('treats apostrophes and hyphens as word breaks', () => {
     expect(tokenise("nur'ain abd-rahman").map((t) => t.raw))
       .toEqual(['nur', 'ain', 'abd', 'rahman']);
+  });
+});
+
+describe('narrowBySearch — the coach roster search (§170)', () => {
+  const rows = [
+    { band: 'red', row: { athleteId: '070202021001', name: 'Iqbal Hassan' } },
+    { band: 'green', row: { athleteId: '080404041003', name: 'Hadi Raj' } },
+    { band: 'amber', row: { athleteId: '010121491048', name: 'Yusof Hassan' } },
+  ];
+  const of = (x: (typeof rows)[number]) => x.row;
+
+  it('finds people by part of a name, not only the full name', () => {
+    expect(narrowBySearch(rows, of, 'hass').map((x) => x.row.name)).toEqual(['Iqbal Hassan', 'Yusof Hassan']);
+  });
+
+  it('keeps the list order rather than re-sorting by match', () => {
+    expect(narrowBySearch(rows, of, 'hassan yus').map((x) => x.band)).toEqual(['amber']);
+    expect(narrowBySearch(rows, of, 'a').map((x) => x.band)).toEqual(['red', 'green', 'amber']);
+  });
+
+  it('a blank query leaves the list alone; no match leaves it empty', () => {
+    expect(narrowBySearch(rows, of, '  ')).toBe(rows);
+    expect(narrowBySearch(rows, of, 'zzz')).toEqual([]);
   });
 });
