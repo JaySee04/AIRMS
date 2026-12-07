@@ -162,6 +162,13 @@
      the whole point of the darker outline is that a card edge now outranks the
      rules inside it, and matching them would flatten that back out. */
   --border-subtle: #e0e5ee;
+  /* THE EDGE OF A PANEL, apart from the edge of a CONTROL (UAT, §170). Cards
+     and tiles shared --border with inputs and outline buttons, at 1.92:1, so
+     every panel was outlined as heavily as a field you type in. That was most
+     of what CPYH meant by "need a more modern interface". Panels now take a
+     lighter edge (1.53:1 on a card) and lean on --shadow-sm for depth; controls
+     keep --border, where WCAG 1.4.11 counts against the edge. */
+  --card-edge: #c9d2df;
 
   /* ── Motion ──────────────────────────────────────────────────────────
      One duration and one curve, so a button, a row and a card do not each ease
@@ -255,6 +262,8 @@
      new one is stronger, so the gap the inner/outer distinction depends on
      widened on its own. */
   --border-subtle: #2a3a4a;
+  /* 1.59:1 on --bg-card; see the light theme's note. */
+  --card-edge: #33465a;
 
   /* Risk palette for dark mode. Foregrounds are lifted so risk-coloured text
      and badges stay legible on dark surfaces; the tinted backgrounds become
@@ -426,7 +435,7 @@ button { cursor: pointer; font-family: inherit; }
 .topbar {
   height: var(--topbar-height);
   background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--card-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -434,7 +443,6 @@ button { cursor: pointer; font-family: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: var(--shadow-sm);
 }
 .topbar-left, .topbar-right {
   display: flex;
@@ -565,7 +573,7 @@ button { cursor: pointer; font-family: inherit; }
 /* ── Cards ─────────────────────────────────────────────────────────────────────── */
 .card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-edge);
   /* At 8px a 1400px-wide panel reads as a square with the corners filed off —
      the curve has to scale with the element. A different STEP, not a new one. */
   border-radius: var(--r-lg);
@@ -714,7 +722,7 @@ input[type='date'] {
   padding: 8px 11px;
   min-height: 38px;
   border: 1px solid var(--border);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   font-size: var(--fs-md);
   font-family: inherit;
   background: var(--bg-card);
@@ -782,7 +790,7 @@ label:has(> input[type='radio']) {
 }
 .stat-tile {
   background: var(--bg-card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-edge);
   border-radius: var(--r-lg);
   padding: 18px 20px;
   box-shadow: var(--shadow-sm);
@@ -790,8 +798,6 @@ label:has(> input[type='radio']) {
 .stat-tile-label {
   font-size: var(--fs-sm);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-weight: 600;
 }
 .stat-tile-value {
@@ -992,8 +998,6 @@ label:has(> input[type='radio']) {
 [data-theme="dark"] .risk-hero--high  { background: rgba(176, 48, 48, 0.18);  border-color: rgba(220, 80, 80, 0.45); }
 .risk-hero-label {
   font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   font-weight: 600;
   opacity: 0.75;
 }
@@ -1038,8 +1042,6 @@ label:has(> input[type='radio']) {
 }
 .risk-hero-stat-label {
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -1096,8 +1098,6 @@ label:has(> input[type='radio']) {
 .cohort-profile-head {
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
@@ -1122,8 +1122,6 @@ label:has(> input[type='radio']) {
 }
 .cohort-profile-table thead th {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
 }
@@ -1187,8 +1185,6 @@ label:has(> input[type='radio']) {
 .reason-col-head {
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -1208,8 +1204,6 @@ label:has(> input[type='radio']) {
   vertical-align: middle;
   font-size: var(--fs-2xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(0,0,0,0.12);
@@ -1225,8 +1219,6 @@ label:has(> input[type='radio']) {
 .risk-factors-label {
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-right: 4px;
 }
@@ -1253,8 +1245,6 @@ label:has(> input[type='radio']) {
 [data-theme="dark"] .acwr-gauge { background: rgba(255,255,255,0.06); }
 .acwr-gauge-title {
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-bottom: 10px;
   font-weight: 600;
@@ -1339,8 +1329,6 @@ label:has(> input[type='radio']) {
   transform: translateX(-50%);
   font-size: var(--fs-2xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text);
   white-space: nowrap;
   pointer-events: none;
@@ -1496,8 +1484,6 @@ label:has(> input[type='radio']) {
 [data-theme="dark"] .bm-aside-count { color: var(--brand-gold); }
 .bm-aside-label {
   font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -1984,8 +1970,6 @@ label:has(> input[type='radio']) {
 .medical-rail-count {
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2118,8 +2102,6 @@ label:has(> input[type='radio']) {
 .trend-cell { min-width: 0; }
 .trend-cell-label {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   font-weight: 600;
   margin-bottom: 2px;
@@ -2264,8 +2246,6 @@ tr.is-selected-actor { background: var(--bg); }
   margin-left: 6px;
   font-size: var(--fs-2xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--risk-moderate-ink);
   border: 1px solid var(--risk-moderate);
   border-radius: 999px;
@@ -2408,8 +2388,6 @@ tr.is-selected-actor { background: var(--bg); }
 .kv-grid span {
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .kv-grid strong {
   font-weight: 600;
@@ -2540,8 +2518,6 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
   color: var(--brand-navy);
   font-size: var(--fs-sm);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .insight-list {
   margin: 6px 0 12px 18px;
@@ -2565,7 +2541,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 /* Affected-athlete chips — turn the suggestion into a triage list: each name
    opens that athlete's screening detail. Elevated names read stronger. */
 .coach-suggest-athletes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.coach-suggest-who-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-right: 2px; }
+.coach-suggest-who-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted);margin-right: 2px; }
 .coach-athlete-chip {
   font: inherit; font-size: var(--fs-sm); line-height: 1; cursor: pointer;
   padding: 5px 10px; border-radius: 999px;
@@ -2615,8 +2591,7 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 }
 .screening-alert-item.is-critical { border-color: var(--risk-high); }
 .screening-chip {
-  font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase;
-  padding: 2px 8px; border-radius: 999px; color: #fff;
+  font-size: var(--fs-2xs); font-weight: 600;  padding: 2px 8px; border-radius: 999px; color: #fff;
 }
 .screening-chip--watch { background: var(--risk-mod); }
 .screening-chip--high  { background: var(--risk-high); }
@@ -2646,7 +2621,9 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: var(--r-sm);
+  /* --r-md since §170: at 6px a button read as a box; one step up matches the
+     inputs beside it and the cards around it. */
+  border-radius: var(--r-md);
   font-size: var(--fs-md);
   font-weight: 600;
   /* A <button> computes `line-height: normal`; an <a> inherits the body's 1.55.
@@ -2804,15 +2781,13 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
 /* ── Screening detail (subitem table / posture) — shared by the import preview
    AND the athlete/medical/coach dashboard cards, so it's not "pdf-" scoped. ── */
 .screening-block-h {
-  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-  color: var(--text); margin-bottom: 8px; padding-bottom: 4px;
+  font-size: var(--fs-xs); font-weight: 600;  color: var(--text); margin-bottom: 8px; padding-bottom: 4px;
   border-bottom: 1px solid var(--border);
 }
 .screening-subitem-table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
 .screening-subitem-table th {
   font-size: var(--fs-2xs); font-weight: 600; color: var(--text-muted); text-align: center;
-  padding: 4px 6px; text-transform: uppercase; letter-spacing: 0.02em;
-}
+  padding: 4px 6px;}
 .screening-subitem-table td { text-align: center; padding: 4px 6px; }
 .screening-muscle-hero { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 
@@ -2845,6 +2820,10 @@ tr.row-flash > td { animation: row-flash 1.6s ease-out; }
    carry a judgement, so using one on something merely routine — a report being
    read — states a safety opinion the app does not hold. */
 .badge-neutral { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: var(--r-lg); font-size: var(--fs-sm); font-weight: 600; }
+/* A pill is one line (§170). The 12px floor made "Nothing flagged" and
+   "Shoulder 26" break inside their pills in the coach's table, which reads as a
+   rendering fault; the table scrolls in its .table-wrap instead. */
+.badge-low, .badge-moderate, .badge-high, .badge-neutral { white-space: nowrap; display: inline-block; }
 
 /* ── Login Split ────────────────────────────────────────────────────────────── */
 .login-split {
@@ -3028,12 +3007,10 @@ th {
   font-weight: 600;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
-  /* One step down from --fs-sm. Uppercase with positive tracking already
-     occupies more width and reads larger than its point size; at --fs-sm the
-     header competed with the data it labels. */
-  font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  /* Sentence case since §170 (CPYH: "need a more modern interface"). It was
+     --fs-xs UPPERCASE with 0.06em tracking, a step down because capitals read
+     larger than their size; in sentence case --fs-sm is the right step. */
+  font-size: var(--fs-sm);
   white-space: nowrap;
 }
 /* The rule between two rows of one table is not the same kind of line as the
@@ -3082,7 +3059,7 @@ tbody tr:hover { background: var(--bg); }
 .screening-strip-marker--watch { background: var(--risk-moderate); }
 .screening-strip-marker--high  { background: var(--risk-high); }
 .screening-strip-value { font-size: var(--fs-md); font-weight: 600; text-align: right; display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
-.screening-strip-band { font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.screening-strip-band { font-size: var(--fs-2xs); font-weight: 600;}
 .screening-strip-legend {
   display: flex; flex-wrap: wrap; gap: 16px;
   margin-top: 14px; padding-top: 10px;
@@ -3154,7 +3131,7 @@ tbody tr:hover { background: var(--bg); }
 [data-theme="dark"] .band-choice--mod .band-choice-label { color: #f0c060; }
 .band-choice-action { font-size: var(--fs-xs); line-height: 1.4; color: var(--text-muted); }
 .band-choice-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-.band-choice-tag { padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--r-xs); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--text-muted); background: var(--bg); }
+.band-choice-tag { padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--r-xs); font-size: var(--fs-2xs); font-weight: 600;white-space: nowrap; color: var(--text-muted); background: var(--bg); }
 .band-choice-tag--current { border-color: var(--text-muted); color: var(--bg-card); background: var(--text-muted); }
 
 /* Inline justification — replaces window.prompt() so the picked option stays
@@ -3219,7 +3196,6 @@ tbody tr:hover { background: var(--bg); }
 }
 .pdf-status {
   font-size: var(--fs-xs); font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.05em;
   border-radius: 999px;
   padding: 3px 10px;
   white-space: nowrap;
@@ -3575,8 +3551,7 @@ textarea:focus-visible,
 }
 .verdict-stats > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .verdict-stat-label {
-  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--text-muted); font-weight: 600;
+  font-size: var(--fs-xs);  color: var(--text-muted); font-weight: 600;
 }
 .verdict-stat-value { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .verdict-stat-hint { font-size: var(--fs-xs); color: var(--text-muted); }
@@ -3628,8 +3603,6 @@ textarea:focus-visible,
 }
 .heatmap thead th {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-muted);
   font-weight: 600;
   padding: 2px 6px;
@@ -3683,8 +3656,7 @@ textarea:focus-visible,
 }
 .single-period-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .single-period-label {
-  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--text-muted); font-weight: 600;
+  font-size: var(--fs-xs);  color: var(--text-muted); font-weight: 600;
 }
 .single-period-value { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .single-period-unit { font-size: var(--fs-md); font-weight: 400; color: var(--text-muted); }
@@ -3739,8 +3711,6 @@ textarea:focus-visible,
 .scatter-quad {
   position: absolute;
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-muted);
   max-width: 44%;
   line-height: 1.25;
@@ -3815,8 +3785,7 @@ textarea:focus-visible,
    but is still MADE of quarters. */
 .single-period-comp { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .single-period-comp-head {
-  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 10px;
+  font-size: var(--fs-xs); font-weight: 600;color: var(--text-muted); margin-bottom: 10px;
 }
 
 /* ── MetricDeltas: what changed between two periods ───────────────────────────
@@ -3850,8 +3819,7 @@ textarea:focus-visible,
   .mdelta-head-chart { text-align: left; }
 }
 .mdelta-head {
-  font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--text-muted); font-weight: 600;
+  font-size: var(--fs-2xs);  color: var(--text-muted); font-weight: 600;
   padding-bottom: 8px; margin-bottom: 4px;
   border-bottom: 1px solid var(--border);
 }
@@ -3985,8 +3953,6 @@ textarea:focus-visible,
 .trend-cell-verdict {
   font-size: var(--fs-2xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-top: 2px;
 }
 .trend-cell-verdict--improved { color: var(--risk-low); }
@@ -4063,8 +4029,6 @@ textarea:focus-visible,
 .prescription-day-head {
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
@@ -4100,8 +4064,6 @@ textarea:focus-visible,
 .headline-score-label {
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 .headline-score-value {
@@ -4238,8 +4200,7 @@ textarea:focus-visible,
    the same colour twice with a border between. Ink tokens, not fill tokens:
    these sit ON the tinted entry, which is the --risk-*-ink role (§120). */
 .decision-band {
-  font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.04em; white-space: nowrap;
+  font-size: var(--fs-2xs); font-weight: 600;white-space: nowrap;
 }
 .decision-band--red { color: var(--risk-high); }
 .decision-band--amber { color: var(--risk-moderate-ink); }
@@ -4379,10 +4340,8 @@ textarea:focus-visible,
   margin: 0;
   font-size: var(--fs-sm);
   font-weight: 600;
-  text-transform: uppercase;
   /* Wide tracking is what makes a short uppercase string read as a label rather
      than as shouting. */
-  letter-spacing: 0.09em;
   color: var(--text);
 }
 .section-head-note {
@@ -4473,8 +4432,6 @@ textarea:focus-visible,
 .sport-field-label {
   display: block;
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
@@ -4553,8 +4510,6 @@ textarea:focus-visible,
 .sport-flag-head {
   margin: 0 0 var(--sp-xs);
   font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 .sport-flag-list { list-style: none; margin: 0; padding: 0; }
@@ -4603,8 +4558,6 @@ textarea:focus-visible,
 }
 .sport-region-head {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
@@ -4636,8 +4589,6 @@ textarea:focus-visible,
 }
 .sport-table thead th {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 .sport-table td { font-variant-numeric: tabular-nums; }
@@ -4785,8 +4736,6 @@ textarea:focus-visible,
 .coach-hotspot-muscle { font-size: var(--fs-md); font-weight: 600; }
 .coach-hotspot-kind {
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   padding: 1px 6px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -5071,8 +5020,6 @@ textarea:focus-visible,
   margin-bottom: var(--sp-xs);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text);
 }
 .infotip-panel p { margin: 0 0 var(--sp-sm); }
@@ -5210,8 +5157,7 @@ textarea:focus-visible,
    contrast; only its size changes, because this is the record's verdict. */
 .risk-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-sm); }
 .risk-status-caption {
-  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--text-muted); font-weight: 600;
+  font-size: var(--fs-xs);  color: var(--text-muted); font-weight: 600;
 }
 .risk-status-chip { font-size: var(--fs-md); font-weight: 600; }
 .risk-status-index { font-size: var(--fs-sm); color: var(--text-muted); }

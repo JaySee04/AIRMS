@@ -33,6 +33,19 @@ function sslOptions() {
   };
 }
 
+// LOOPBACK ONLY: let mysql2 fetch the server's RSA key (2026-12-07, DD §170).
+// mysql2 3.26 stopped doing this by default over a connection without TLS, and
+// MySQL 8's caching_sha2_password needs it, so after `npm update` a local dev
+// server refused every connection ("Server requested authentication using
+// caching_sha2_password..."). The risk mysql2 closed is a key substituted on
+// the NETWORK PATH, and a loopback connection has none. Hosted uses TLS and ISN
+// runs MariaDB (no caching_sha2_password), so both keep the safer default.
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '::1']);
+function keyRetrievalOptions() {
+  if (Object.keys(sslOptions()).length) return {};
+  return LOOPBACK.has(process.env.MYSQL_HOST || 'localhost') ? { allowPublicKeyRetrieval: true } : {};
+}
+
 // Serverless runs many short-lived instances, each with its OWN pool, against a
 // single connection ceiling — Aiven's free MySQL allows 76. Five per instance
 // exhausts that at fifteen concurrent instances, which a demo can reach. Two
@@ -59,6 +72,7 @@ const sequelize = new Sequelize(
     // return DECIMAL columns as JS numbers.
     dialectOptions: {
       ...sslOptions(),
+      ...keyRetrievalOptions(),
       decimalNumbers: true,
       // Keep pooled sockets alive so MySQL's idle timeout doesn't silently drop a
       // connection the pool later hands out dead — the likely cause of "the app

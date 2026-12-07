@@ -15807,3 +15807,28 @@ Not done: the body figures stay 340px wide on a phone (§155 measured that
 size for touch targets); the jump link answers K4 without shrinking them.
 
 Guarded by four page-wiring checks, three `narrowBySearch` behaviour tests and five registered mutations. The in-page links go through `components/ui/JumpLink.tsx`, which scrolls without writing history, so Back still leaves a drill-down (§163).
+
+**7. The interface pass, second round (2026-12-07, JC: "modernize the interface").**
+The first round set a type floor and lighter weights; this one takes weight off
+the surfaces. 42 uppercase labels with positive tracking (table headers, tiles,
+figure labels) are sentence case; uppercase stays only on the logo lockup and
+the FRONT/BACK figure titles. Table headers return to `--fs-sm`, since the step
+down existed only because capitals read large. Panels get their own
+`--card-edge` (1.53:1 on a card, 1.59:1 dark) instead of sharing `--border`
+(1.92:1) with inputs and outline buttons, which keep the stronger edge because
+WCAG 1.4.11 counts against a control's boundary. The topbar drops its shadow for
+a hairline, and buttons and fields go from `--r-sm` to `--r-md`. The 12px floor
+then made pills wrap inside the coach's table ("Nothing / flagged"), so badges
+are `white-space: nowrap` and the table scrolls in its `.table-wrap`.
+Verified: verify:layout 0 findings on 96 visits, verify:contrast 0 on 48, e2e
+194/194.
+
+**8. The dependency update broke local database connections, and nothing said
+so.** mysql2 3.26 (in e6aa79b) stopped fetching the server's RSA key over a
+connection without TLS, which MySQL 8's caching_sha2_password needs, so a local
+dev server refused every connection. Every check after the upgrade passed
+because they ran against a server process started before it: rule 7, exactly.
+`config/db.js` now sets `allowPublicKeyRetrieval` only for a loopback host
+without TLS, where the network-path key substitution mysql2 closed cannot
+happen. Hosted uses TLS and ISN runs MariaDB 11.8, so both keep the default;
+the health check after the next ISN deploy is what confirms the second.
