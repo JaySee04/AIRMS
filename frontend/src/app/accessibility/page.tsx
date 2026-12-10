@@ -40,7 +40,7 @@ export default function AccessibilityPage() {
         <li>
           <strong>Use every page with a keyboard.</strong> The first <kbd>Tab</kbd> on
           any page offers <em>Skip to main content</em>; every control shows a visible
-          focus ring; the Medical Dashboard&rsquo;s athlete search opens with <kbd>/</kbd>.
+          focus ring; the Athlete Records&rsquo;s athlete search opens with <kbd>/</kbd>.
         </li>
         <li>
           <strong>Hear what happens.</strong> Errors are announced to screen readers

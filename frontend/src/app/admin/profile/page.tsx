@@ -19,12 +19,12 @@ interface RosterCounts { active: number; screened: number; awaiting: number; spo
 function roleBlurbFor(role: string | undefined): string {
   return role === 'executive'
     ? 'Executive oversight — institution-wide analytics, reporting and the activity log. Read-only.'
-    : 'System administrator — screening analytics, reporting, data management';
+    : 'System administrator — overview, reports, uploads and accounts';
 }
 
 export default function AdminProfile() {
   // Admin system-wide vitals: roster size, sport coverage, and HoloMotion
-  // screening coverage. Mirrors the headline KPIs on the Screening Analytics
+  // screening coverage. Mirrors the headline KPIs on the Overview
   // dashboard but scoped to "right now".
   //
   // COUNTED SERVER-SIDE (§147). This pulled the whole of `GET /athletes` —

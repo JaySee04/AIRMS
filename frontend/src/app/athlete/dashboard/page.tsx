@@ -99,7 +99,7 @@ export default function AthleteDashboard() {
 
   if (loading) {
     return (
-      <DashboardLayout allowedRoles={['athlete']} title="My Dashboard">
+      <DashboardLayout allowedRoles={['athlete']} title="My Results">
         <p className="text-muted">Loading dashboard…</p>
       </DashboardLayout>
     );
@@ -107,7 +107,7 @@ export default function AthleteDashboard() {
 
   if (error || !athlete) {
     return (
-      <DashboardLayout allowedRoles={['athlete']} title="My Dashboard">
+      <DashboardLayout allowedRoles={['athlete']} title="My Results">
         <div role="alert" className="alert alert-error">{error ?? 'Athlete profile not found.'}</div>
       </DashboardLayout>
     );
@@ -125,7 +125,7 @@ export default function AthleteDashboard() {
   const riskThresholds = highThresholdsFor(athlete.sport);
 
   return (
-    <DashboardLayout allowedRoles={['athlete']} title="My Dashboard">
+    <DashboardLayout allowedRoles={['athlete']} title="My Results">
       {/* NOTE: the sport-aware screening detail now sits BELOW the hero — it
           explains the band rather than competing with it. See the rationale in
           ScreeningAlertBanner.tsx. */}
@@ -235,7 +235,7 @@ export default function AthleteDashboard() {
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
           <div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Muscle Assessment Map</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Body map</h2>
             <span className="card-sub">L = left · R = right · B = both</span>
           </div>
         </div>

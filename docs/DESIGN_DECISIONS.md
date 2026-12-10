@@ -15832,3 +15832,92 @@ because they ran against a server process started before it: rule 7, exactly.
 without TLS, where the network-path key substitution mysql2 closed cannot
 happen. Hosted uses TLS and ISN runs MariaDB 11.8, so both keep the default;
 the health check after the next ISN deploy is what confirms the second.
+
+## 171. The last UAT comments, and plainer names on screen (2026-12-10, JC)
+
+JC: *"fix all the issues arised in the UAT feedback form, from all 5
+respondants. Also, try to rename the features and sections and dashboard
+elements within the website into something more simple and straightforward."*
+§168–§170 had closed every comment but four. These are those four, and the
+rename.
+
+**1. D3, never screened or overdue (TJS, admin).** "not familiar where to look".
+The numbers and the named list were on the programme page, and the admin's
+landing page did not point there. The landing page now has a "See who needs a
+screening" link to `/admin/activity#needs-screening`. That list renders only
+after its data loads, so the browser's own jump to the fragment lands on an
+empty page; the activity page scrolls to the anchor once the data is there.
+
+**2. D5, who last imported (TJS).** The tester read the newest row of the log,
+which is usually a record being *opened*. The Activity Log now opens with
+"Latest report upload: <account>, <date>" from its own one-row query, which the
+filters cannot hide, plus a "Show uploads only" button.
+
+**3. C4, better or worse (JTYL, tablet: "once done only").** The task asked
+about change *since the previous screening*, but the history card's panels and
+its footer row both compare the newest screening with the *first*. That is a
+different question, and the card answered only that one. A single screening was
+said in small print at the bottom. The card now opens with one sentence,
+"Since the previous screening (date): Total Score 72 → 76, better · Exercise
+Risks 18 → 15, better", or "Only one screening so far". The words come from
+`lib/screeningChange.ts`. A move inside the detectable-change limit (measured,
+or the documented 2) reads "no real change", never a small improvement. That is
+the same rule as the panels, for the same reason. The footer row now says
+"Change since first screening", so the two comparisons cannot be mistaken for
+each other.
+
+**4. Athletics events (TSH).** Unchanged and still **partly** done. The fix needs
+ISN's data, not code.
+
+**5. Plainer names.** Page names, as the sidebar, topbar, manual and emails
+write them:
+
+| was | now |
+|---|---|
+| Screening Analytics | Overview |
+| Programme Activity | Screening Progress |
+| Cohort Norms | Peer Groups |
+| Personnel | User Accounts |
+| Screening Import | Upload Screenings |
+| Medical Dashboard | Athlete Records |
+| Sport Assessment | Sport Overview |
+| Squad Readiness | My Squad |
+| My Dashboard | My Results |
+| Screening History | My History |
+
+Reports, Activity Log and Settings stay as they are. **"Upload Reports" was
+tried first, and `navigationNames.test.js` refused it.** It sits in the same
+menu as "Reports", and two items sharing a word is how a download page and an
+upload page get confused. That test's norm check now also matches "peer",
+because after the rename "norm" matched nothing and the check passed without
+testing anything.
+
+Card headings move to everyday words: Body map, Scores by body part, Risk
+indicators for this sport, Exercise plan, Left vs right, Most common risks,
+Scores by body region, Spread of risk scores, Trends over time, Screenings over
+time, Change between screenings, Riskiest time of year, Follow-up on flagged
+athletes, Peer group settings, and so on. **HoloMotion's printed names move into
+the subtitle rather than disappearing** (for example "HoloMotion's Physical
+Fitness Subitem Score"), because §21's reason still holds: a clinician must be
+able to match a panel to the paper report in their hand.
+
+**What did not change.** The four module names (FDD / Chapter 4: "Cohort Norms &
+Governance" and the rest; the rename script protects them by pattern). URLs and
+routes, so no bookmark or deep link breaks. The band wording, which is shared
+facts. The PDF parser's HoloMotion labels, because those are what the
+instrument prints. The report chapters under `docs/fyp/` and the viva decks
+still use the old page names, and those are JC's documents to update.
+
+**Found on the way.** The role summary on User Accounts still told an
+administrator that medical staff "Import HoloMotion reports" and "Edit cohort
+norms". §123 removed both from that role on 2026-10-05, so for two months the
+form creating a clinician described powers the clinician does not have. It now
+lists what the role can reach. The e2e signed-out leak check (`PRIVATE_TEXT`)
+matched the old page names only; it now matches old and new, since a rename
+that narrowed it would let a leak through without a word. The new Overview link
+is a sentence, and `.jump-link`'s `nowrap` pushed Overview to 385px at 320px;
+`verify:layout` found it and the link now wraps there. Verified: backend
+1179/1179, frontend 582/582, e2e 194/194, verify:contrast 0 on 48 visits,
+verify:layout 0 on 96. Mutation: the one entry the rename broke was a needle
+the sidebar's column realignment no longer matched (ERROR, not SURVIVED). It
+was re-derived, and its mutation was confirmed caught by hand (3 of 7 failing).

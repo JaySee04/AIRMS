@@ -1,4 +1,4 @@
-// Programme Activity — the administrator's own performance view, gathered once.
+// Screening Progress — the administrator's own performance view, gathered once.
 //
 // How many athletes were tested per period, which way population scores moved,
 // what happens between an athlete's own successive tests, and how far the roster

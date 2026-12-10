@@ -60,7 +60,7 @@ describe('rbac — executive is read-only', () => {
   });
 
   it('is refused everything that writes', () => {
-    // Personnel, settings, norm restore/delete, athlete create/delete, backup
+    // User Accounts, settings, norm restore/delete, athlete create/delete, backup
     // export and the import routes all guard on 'admin' (or medical) alone.
     expect(run(rbac('admin'), 'executive')).toBe(false);
     expect(run(rbac('admin', 'medical'), 'executive')).toBe(false);

@@ -217,7 +217,7 @@ export function landingPathFor(role: Role): string {
 // Profile is the unconditional fallback (never permission-gated).
 const MEDICAL_PAGES: Array<{ path: string; perm: PermissionKey }> = [
   { path: '/medical/dashboard', perm: 'viewRecords' },
-  // Sport Assessment is NOT listed, deliberately: it carries no capability of
+  // Sport Overview is NOT listed, deliberately: it carries no capability of
   // its own, so there is no permission under which it could be the 'first
   // permitted' page. A medical staffer with viewRecords revoked has no clinical
   // surface left and lands on their profile, which is the honest answer.

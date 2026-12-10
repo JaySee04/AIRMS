@@ -157,7 +157,7 @@ function drawHolistic(doc, data, stamp = todayStamp()) {
   // report had only the table — so the institution's flagship document, and the
   // one the monthly digest attaches, presented as numbers what its sibling drew
   // as a picture, off the identical data.
-  sectionTitle(doc, `Screening Programme Activity (${grainWord})`, 200);
+  sectionTitle(doc, `Screening Progress (${grainWord})`, 200);
   throughputChart(doc, activity.periods);
   periodTable(doc, activity.periods);
 
@@ -189,7 +189,7 @@ function drawHolistic(doc, data, stamp = todayStamp()) {
   if (bands.none) bar(doc, 'Unscored (small cohort)', bands.none, total, MUTED, { valueText: `${bands.none}` });
 
   // The two readings an average cannot give you (DESIGN_DECISIONS 25). Both
-  // exist on the Screening Analytics page and neither reached print, so the
+  // exist on the Overview page and neither reached print, so the
   // document a clinician actually files was the weaker of the two artefacts.
   sectionTitle(doc, 'Indicator Distribution', 150);
   distributionHistogram(
@@ -362,7 +362,7 @@ function drawHolistic(doc, data, stamp = todayStamp()) {
     doc.moveDown(0.2);
     doc.fontSize(8).fillColor(MUTED).text(
       `Showing the ${SHOWN} lowest indicators of ${flagged.length} flagged athletes. `
-      + 'The remainder are in the Screening Analytics page and the team reports.',
+      + 'The remainder are in the Overview page and the team reports.',
       50, doc.y, { width: doc.page.width - 100 });
   }
   doc.fillColor(TEXT);

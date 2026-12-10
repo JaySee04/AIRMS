@@ -87,16 +87,16 @@ export default function AthleteHistoryPage() {
   // This page always shows a chosen screening, and the first option IS the
   // latest — so unlike the staff views (where `picked` carries the signal) the
   // test is whether the selection is that first row. Selecting the latest here
-  // shows the same screening My Dashboard does, so present tense is correct.
+  // shows the same screening My Results does, so present tense is correct.
   const viewingPast = selectedId != null && rows.length > 0 && selectedId !== rows[0].id;
 
   return (
-    <DashboardLayout allowedRoles={['athlete']} title="Screening History">
+    <DashboardLayout allowedRoles={['athlete']} title="My History">
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
           <div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Screening History</h2>
-            <span className="card-sub">Pick a past screening to view its full dashboard — your latest is on My Dashboard.</span>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Past screenings</h2>
+            <span className="card-sub">Pick a past screening to view its full dashboard — your latest is on My Results.</span>
           </div>
         </div>
         {loading ? (
@@ -114,7 +114,7 @@ export default function AthleteHistoryPage() {
             {viewingPast && (
               <p className="text-muted" style={{ fontSize: 'var(--fs-sm)', margin: '6px 0 0' }}>
                 Showing a past screening — everything below is as it stood on that date, not where
-                you are now. Choose the latest, or open My Dashboard, for that.
+                you are now. Choose the latest, or open My Results, for that.
               </p>
             )}
           </div>
@@ -155,7 +155,7 @@ export default function AthleteHistoryPage() {
           <div className="card" style={{ marginTop: 20, marginBottom: 20 }}>
             <div className="card-header">
               <div>
-                <h2 className="card-title" style={{ marginBottom: 0 }}>Muscle Assessment Map</h2>
+                <h2 className="card-title" style={{ marginBottom: 0 }}>Body map</h2>
                 <span className="card-sub">L = left · R = right · B = both</span>
               </div>
             </div>

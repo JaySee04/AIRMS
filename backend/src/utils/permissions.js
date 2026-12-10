@@ -11,7 +11,7 @@
 // norms at all.
 //
 // THEY WERE REMOVED RATHER THAN LEFT INERT, and that is the point. `/users/
-// permission-meta` serves this list and the Personnel page renders a toggle per
+// permission-meta` serves this list and the User Accounts page renders a toggle per
 // entry, so a key nothing checks is a switch an administrator can flip, with a
 // label promising a capability, that changes nothing anywhere. This codebase
 // already treats a control that does not control as worse than an absent one —

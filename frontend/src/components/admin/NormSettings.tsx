@@ -2,7 +2,7 @@
 
 // The norm-affecting settings, rendered beside the norms they govern.
 //
-// These lived on the Cohort Norms page until 2026-08-02, were moved to a
+// These lived on the Peer Groups page until 2026-08-02, were moved to a
 // dedicated Settings page, and came back on 2026-08-26 at JC's request. He was
 // right: you change `min_cohort_n` here and watch the cohort table below it
 // move, where before the cause and the effect were two clicks apart.
@@ -30,7 +30,7 @@ export default function NormSettings({ set, saveSetting, recompute, busy }: Norm
     {/* Norming Settings — every knob feeds the overall risk indicator. */}
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header"><div>
-        <h2 className="card-title" style={{ marginBottom: 0 }}>Norming Settings</h2>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>Peer group settings</h2>
         <span className="card-sub">Tune how cohorts are formed and how athletes escalate. Recompute to re-score everyone after a change.</span>
       </div>
         <button type="button" className="btn btn-gold btn-sm" onClick={recompute} disabled={busy}>
@@ -105,7 +105,7 @@ export default function NormSettings({ set, saveSetting, recompute, busy }: Norm
         (still scored against it). 0 = no gate. */}
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header"><div>
-        <h2 className="card-title" style={{ marginBottom: 0 }}>Norm inclusion thresholds</h2>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>Who counts towards the averages</h2>
         <span className="card-sub">An athlete&apos;s latest screening must meet all of these to be counted in cohort-norm calculation — below any is excluded from the calc (but still scored against it). 0 = no threshold. Recompute to apply.</span>
       </div></div>
       <div className="stat-grid">

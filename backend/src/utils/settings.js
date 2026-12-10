@@ -17,7 +17,7 @@ const DEFAULTS = {
   rescreen_due_days: 180,
   // Scheduled rescreen reminder (utils/scheduler.js). Deliberately has NO
   // threshold of its own: it reports against `rescreen_due_days` above, the
-  // same number the Programme Activity KPI and the PDF read. A second setting
+  // same number the Screening Progress KPI and the PDF read. A second setting
   // would let the email say an athlete is overdue while the dashboard says they
   // are current, which is worse than not sending the email at all.
   rescreen_reminder_enabled: true, // email admin + medical the recall list

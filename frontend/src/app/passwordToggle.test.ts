@@ -3,7 +3,7 @@ import path from 'path';
 
 // EVERY PASSWORD FIELD CAN BE REVEALED (2026-10-25, JC).
 //
-// Sign-in, reset, the profile's change-password form and Personnel all had a
+// Sign-in, reset, the profile's change-password form and User Accounts all had a
 // Show/Hide toggle; /activate — the first screen every invited account sees,
 // and the one where a mistyped password costs a support call — had two fields
 // without one. Read as SOURCE because the property is "every field", and a

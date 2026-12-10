@@ -159,7 +159,7 @@ describe('pdfDraw toolkit', () => {
 
     const { pdf } = await render((doc) => {
       D.cover(doc, 'Holistic Screening Report', 'All athletes');
-      D.sectionTitle(doc, 'Screening Programme Activity (Quarterly)');
+      D.sectionTitle(doc, 'Screening Progress (Quarterly)');
       D.periodTable(doc, activity.periods);
       D.sectionTitle(doc, 'Change Between Successive Tests', 120);
       D.betweenTestsBlock(doc, activity.betweenTests);

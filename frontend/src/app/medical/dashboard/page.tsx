@@ -118,7 +118,7 @@ export default function MedicalDashboard() {
   const [eventDraft, setEventDraft] = useState<string[]>([]);
   const [eventsSaving, setEventsSaving] = useState(false);
 
-  // ?athlete=<IC> OPENS THAT RECORD (§123). Sport Assessment's "who to see
+  // ?athlete=<IC> OPENS THAT RECORD (§123). Sport Overview's "who to see
   // first" list links here rather than growing a second detail view — this is
   // the audited path (`athlete.view`) and the only place the clinical controls
   // live, so a shortlist that opened its own read-only copy would be a second
@@ -128,9 +128,9 @@ export default function MedicalDashboard() {
   // pushed so BACK returns to the worklist, and cleared by "Back to worklist"
   // and by the sidebar so a reload never re-opens a record the clinician left.
   // The mechanics live in useUrlParam since §163 shared them with the coach's
-  // squad and Sport Assessment.
+  // squad and Sport Overview.
   //
-  // `from=<sport>` is the one-shot hint Sport Assessment's shortlist adds, read
+  // `from=<sport>` is the one-shot hint Sport Overview's shortlist adds, read
   // once so the back bar can offer the way back to THAT sport — "Back to
   // worklist" from there lands on a page the clinician never visited.
   const [fromSport, setFromSport] = useState<string | null>(null);
@@ -152,7 +152,7 @@ export default function MedicalDashboard() {
     prevSelected.current = selectedId;
     if (prev === undefined || prev === selectedId) return;
     window.scrollTo({ top: 0 });
-    // Back on the worklist, the trip from Sport Assessment is over; the next
+    // Back on the worklist, the trip from Sport Overview is over; the next
     // record opened from here should not offer to return there.
     if (!selectedId) setFromSport(null);
   }, [selectedId]);
@@ -537,7 +537,7 @@ export default function MedicalDashboard() {
   }, [view]);
 
   return (
-    <DashboardLayout allowedRoles={['medical']} requiredPermission="viewRecords" title="Medical Dashboard">
+    <DashboardLayout allowedRoles={['medical']} requiredPermission="viewRecords" title="Athlete Records">
       <div className={`medical-shell${railOpen ? '' : ' medical-shell--folded'}`}>
         {/* ── Left rail ───────────────────────────────────────────────────── */}
         <aside className={`medical-rail${railOpen ? '' : ' medical-rail--folded'}`}>
@@ -1286,7 +1286,7 @@ export default function MedicalDashboard() {
               <div className="card" style={{ marginTop: 20, marginBottom: 20 }}>
                 <div className="card-header">
                   <div>
-                    <h2 className="card-title" style={{ marginBottom: 0 }}>Muscle Assessment Map</h2>
+                    <h2 className="card-title" style={{ marginBottom: 0 }}>Body map</h2>
                     <span className="card-sub">L = left · R = right · B = both</span>
                   </div>
                 </div>

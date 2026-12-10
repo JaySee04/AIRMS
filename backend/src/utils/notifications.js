@@ -54,7 +54,7 @@ function notifyOverrideToCoach(athlete, band, note, by) {
       band === 'red'
         ? 'Please treat this athlete as a clinical priority and hold high-load work until the medical team confirms.'
         : 'Please factor this into training until the medical team reviews the flagged areas.',
-      'The status stays until the next HoloMotion screening is imported. See SPIRiT → Squad Readiness.',
+      'The status stays until the next HoloMotion screening is imported. See SPIRiT → My Squad.',
       '',
       SIGNOFF,
     ].join('\n'),
@@ -89,7 +89,7 @@ function notifyInjuryToCoach(athlete, injured, note, by) {
         '',
         'They count toward their cohort norm again from now on.',
       ]
-    ).concat(['', 'See SPIRiT → Squad Readiness.', '', SIGNOFF]).join('\n'),
+    ).concat(['', 'See SPIRiT → My Squad.', '', SIGNOFF]).join('\n'),
   }));
 }
 

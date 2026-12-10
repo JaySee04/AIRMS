@@ -113,7 +113,7 @@ function die(msg, code = 1) {
       `This database already has ${existing} user account(s), so it is not a fresh install.`,
       '',
       'This script is a bootstrap, not a way to add administrators. Create further',
-      'accounts from Admin -> Personnel inside the application, which records who',
+      'accounts from Admin -> User Accounts inside the application, which records who',
       'created whom in the audit trail — something this script cannot do, because',
       'there is no signed-in actor to attribute it to.',
       '',

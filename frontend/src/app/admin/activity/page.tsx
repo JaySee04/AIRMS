@@ -1,12 +1,12 @@
 'use client';
 
-// Admin · Programme Activity — how the SCREENING PROGRAMME is performing, as
+// Admin · Screening Progress — how the SCREENING PROGRAMME is performing, as
 // opposed to /admin/dashboard, which is how the ATHLETES are. Two different
 // questions for the same administrator, so they get two pages rather than one
 // long scroll:
 //
-//   Screening Analytics  →  "what state is the squad in right now?"
-//   Programme Activity   →  "are we screening enough people, and is the
+//   Overview  →  "what state is the squad in right now?"
+//   Screening Progress   →  "are we screening enough people, and is the
 //                            population moving in the right direction?"
 //
 // Answers Dr Thung's ask for progress "from year to year, quarter to quarter,
@@ -203,7 +203,7 @@ function EscalationResponsePanel({ r }: { r: NonNullable<PeriodsPayload['escalat
   return (
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header"><div>
-        <h2 className="card-title" style={{ marginBottom: 0 }}>Response to escalations</h2>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>Follow-up on flagged athletes</h2>
         <span className="card-sub">
           Whether a clinician recorded what was done — the latest screening per athlete, all time
         </span>
@@ -321,7 +321,7 @@ function SportCompliancePanel({ c }: { c: NonNullable<PeriodsPayload['sportCompl
   return (
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header"><div>
-        <h2 className="card-title" style={{ marginBottom: 0 }}>Screening compliance by squad</h2>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>Screening coverage by squad</h2>
         <span className="card-sub">
           How much of each squad is still current · worst first · all time, not the filter window
         </span>
@@ -445,11 +445,20 @@ export default function AdminActivity() {
         const d = await api.get<PeriodsPayload>(`/athletes/analytics/periods?${qs.toString()}`);
         if (!cancelled) { setData(d); setError(null); }
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : 'Failed to load programme activity');
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Failed to load screening progress');
       }
     })();
     return () => { cancelled = true; };
   }, [f.query, grain]);
+
+  // Arriving from Overview's "who needs a screening" link (UAT D3, §171): the
+  // list renders only once the data has loaded, so the browser's own jump to
+  // the #fragment has already happened against an empty page.
+  useEffect(() => {
+    if (data && window.location.hash === '#needs-screening') {
+      document.getElementById('needs-screening')?.scrollIntoView({ block: 'start' });
+    }
+  }, [data]);
 
   const bt = data?.betweenTests;
   const season = data?.seasonality;
@@ -467,7 +476,7 @@ export default function AdminActivity() {
   const derivedScores = (rel?.scores ?? []).filter((r) => r.sufficient);
 
   return (
-    <DashboardLayout allowedRoles={['admin', 'executive']} title="Programme Activity">
+    <DashboardLayout allowedRoles={['admin', 'executive']} title="Screening Progress">
       {error && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}
 
       <CohortFilters
@@ -491,7 +500,7 @@ export default function AdminActivity() {
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header" style={{ alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Screening Throughput</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Screenings over time</h2>
             <span className="card-sub">How many athletes were tested per period, and which way population scores are moving.</span>
           </div>
           {/* flexShrink:0 kept this rigid at its content width, so on a phone the
@@ -639,7 +648,7 @@ export default function AdminActivity() {
                 .sort((a, b) => (RANK[a.status] ?? 9) - (RANK[b.status] ?? 9)
                   || String(a.name || a.athleteId).localeCompare(String(b.name || b.athleteId)));
               return (
-                <div className="card" style={{ marginBottom: 20 }}>
+                <div className="card" id="needs-screening" style={{ marginBottom: 20 }}>
                   <div className="card-header"><div>
                     <h2 className="card-title" style={{ marginBottom: 0 }}>
                       Athletes needing a screening ({needing.length})
@@ -758,7 +767,7 @@ export default function AdminActivity() {
       {bt && bt.pairs > 0 && (
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Between Successive Tests</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Change between screenings</h2>
             <span className="card-sub">
               Every consecutive pair of tests for the same athlete ({bt.pairs} pair{bt.pairs === 1 ? '' : 's'} across {bt.athletesWithRetest} athlete{bt.athletesWithRetest === 1 ? '' : 's'}).
               Each athlete is their own comparison, so this measures change rather than a shift in who was tested.
@@ -878,7 +887,7 @@ export default function AdminActivity() {
       {data && bt && bt.pairs === 0 && (
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Between Successive Tests</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Change between screenings</h2>
             <span className="card-sub">Change measured within each athlete, across their own successive screenings.</span>
           </div></div>
           <div className="text-muted" style={{ fontSize: 'var(--fs-md)' }}>
@@ -922,7 +931,7 @@ function SeasonalityCard({ season }: { season: NonNullable<PeriodsPayload['seaso
   return (
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header"><div>
-        <h2 className="card-title" style={{ marginBottom: 0 }}>Seasonality</h2>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>Riskiest time of year</h2>
         <span className="card-sub">
           Every screening pooled by quarter of the year, with the year discarded — ranked by the
           SHARE of screenings flagged, not the count, because ISN does not screen the same number

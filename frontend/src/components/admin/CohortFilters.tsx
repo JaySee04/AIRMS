@@ -1,7 +1,7 @@
 'use client';
 
 // The cohort slicer shared by the two admin analytics pages — Screening
-// Analytics (the population's current state) and Programme Activity (how much
+// Analytics (the population's current state) and Screening Progress (how much
 // screening is happening and which way scores move).
 //
 // Shared rather than copied so the two pages cannot drift into slicing the

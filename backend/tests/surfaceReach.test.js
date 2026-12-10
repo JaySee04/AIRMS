@@ -8,7 +8,7 @@
 // unreachable for one of the two roles it names.
 //
 // This is §42's shape exactly: `POST /api/users` accepted four roles for weeks
-// while the Personnel form offered two, so an administrator could not create a
+// while the User Accounts form offered two, so an administrator could not create a
 // colleague without editing the database. `accountLifecycle.test.js` pins that
 // pair because "accepted but not offered" is invisible while the reverse
 // crashes. Same asymmetry here, and it had reached a graded document.

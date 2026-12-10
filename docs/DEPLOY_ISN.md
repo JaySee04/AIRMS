@@ -195,7 +195,7 @@ the email and code, and choose a password.
 - Valid 24 hours, single use, 5 attempts. If it expires, the ordinary
   "Forgot password" flow works on the account — provided SMTP is configured.
 
-Everyone else is invited from **Admin → Personnel** (staff) or from the
+Everyone else is invited from **Admin → User Accounts** (staff) or from the
 **roster** (athletes), which records who invited whom in the audit trail.
 
 ---

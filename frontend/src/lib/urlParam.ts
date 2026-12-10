@@ -13,7 +13,7 @@
 //      clinician straight back into the record they had just left.
 //
 // §163 found the same fault on two more pages — the coach's squad drill-down
-// and Sport Assessment's sport picker — so the helpers take the parameter's
+// and Sport Overview's sport picker — so the helpers take the parameter's
 // NAME rather than hard-coding `athlete`. One definition, three call sites,
 // instead of three copies drifting.
 //

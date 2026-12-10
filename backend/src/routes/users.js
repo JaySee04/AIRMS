@@ -13,7 +13,7 @@ const { sendInvite, inviteBlockedReason, unusablePassword } = require('../utils/
 const { Op } = require('sequelize');
 const { sendError } = require('../utils/httpError');
 
-// STAFF roles an administrator may create from the Personnel page. `athlete` is
+// STAFF roles an administrator may create from the User Accounts page. `athlete` is
 // deliberately absent and stays absent: an athlete account must be bound to a
 // roster row, and the identifier that binds it (the IC number) is not something
 // to hand-type into a personnel form. Athletes are invited from the roster

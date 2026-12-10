@@ -19,7 +19,7 @@ import Link from 'next/link';
 // So: one bar, at the top of the drill-down, STICKY beneath the topbar, and
 // rendered from the moment a selection exists rather than once the record has
 // loaded. `secondary` is the way back to wherever the reader came FROM when that
-// was another page (Sport Assessment's shortlist), because "Back to worklist"
+// was another page (Sport Overview's shortlist), because "Back to worklist"
 // from there lands somewhere they never were.
 //
 // `current` names what is open. It is the answer to "where am I" once the

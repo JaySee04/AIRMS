@@ -187,7 +187,7 @@ export default function ActivatePage() {
 
                 This read "Ask the administrator who set up your account to send
                 a new one". That was not wrong about the administrator's ability
-                — they can re-send from Personnel — but it was the wrong FIRST
+                — they can re-send from User Accounts — but it was the wrong FIRST
                 answer: an invited account is active, so the ordinary
                 forgot-password flow works on it and issues a fresh code in
                 seconds with nobody else involved (measured 2026-09-12;
@@ -198,7 +198,7 @@ export default function ActivatePage() {
               Code expired, or never arrived?{' '}
               <Link href="/forgot-password">Get a new code</Link> — it is emailed
               to the same address and needs nobody else. An administrator can
-              also re-send the invitation from the Personnel page. Already
+              also re-send the invitation from the User Accounts page. Already
               activated? <Link href="/">Sign in</Link>.
             </p>
           </div>

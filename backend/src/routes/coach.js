@@ -159,7 +159,7 @@ router.get('/readiness', auth, rbac('coach'), async (req, res) => {
     //
     // The coach had a muscle map for ONE athlete and nothing for the squad, in
     // a product whose whole vocabulary is body regions. This is the same
-    // aggregate the admin's Screening Analytics draws, through the same two
+    // aggregate the admin's Overview draws, through the same two
     // utils, so the coach's squad figure and the institution's cannot report
     // different hotspots for the same sport.
     //

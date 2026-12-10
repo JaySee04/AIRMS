@@ -37,7 +37,7 @@ export default function CoachProfile() {
           { label: 'With active injuries', value: '…' },
         ]}
         onLoadStats={loadStats}
-        roleBlurb="Coach — read-only squad readiness for your assigned sport"
+        roleBlurb="Coach — read-only view of your sport’s squad"
       />
     </DashboardLayout>
   );

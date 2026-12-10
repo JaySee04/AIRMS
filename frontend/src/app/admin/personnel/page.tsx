@@ -1,6 +1,6 @@
 'use client';
 
-// Admin · Personnel. One place to manage every non-athlete staff account:
+// Admin · User Accounts. One place to manage every non-athlete staff account:
 // create a coach (read-only, scoped to one sport) or a medical staffer
 // (per-feature permissions, opt-out model), change a coach's sport, tune a
 // medical staffer's capabilities, and activate/deactivate any account. Merges
@@ -32,17 +32,17 @@ const ROLE_INFO: Record<Role, { noun: string; can: string[]; cannot: string[] }>
   },
   medical: {
     noun: 'Medical staff',
-    can: ['Open any athlete’s clinical record', 'Import HoloMotion reports and override a risk band', 'Edit cohort norms'],
-    cannot: ['Cannot manage accounts or institution settings'],
+    can: ['Open any athlete’s clinical record', 'Override a risk band and record a clinical response', 'See each sport’s overview'],
+    cannot: ['Cannot upload screenings, change peer groups, manage accounts or change settings'],
   },
   executive: {
     noun: 'Executive',
     can: ['See institution-wide analytics, the activity log and every report'],
-    cannot: ['Cannot write anything — no imports, norms, accounts or settings'],
+    cannot: ['Cannot change anything — no uploads, peer groups, accounts or settings'],
   },
   admin: {
     noun: 'Administrator',
-    can: ['Everything medical staff can do', 'Create, invite and deactivate accounts — including yours', 'Pin the cohort norms and change institution settings'],
+    can: ['Everything medical staff can do', 'Upload screenings and manage peer groups', 'Create, invite and deactivate accounts — including yours', 'Change institution settings'],
     cannot: [],
   },
 };
@@ -387,12 +387,12 @@ export default function AdminPersonnelPage() {
   );
 
   return (
-    <DashboardLayout allowedRoles={['admin']} title="Personnel">
+    <DashboardLayout allowedRoles={['admin']} title="User Accounts">
       {error && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}
 
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header"><div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Add Personnel</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Add a User</h2>
           <span className="card-sub">
             Pick the role first — what it can reach is listed beneath it. Inviting the person is the
             recommended path: they set the only password the account ever has. A password you set yourself
@@ -636,7 +636,7 @@ export default function AdminPersonnelPage() {
 
       <div className="card">
         <div className="card-header"><div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Medical Staff Access</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Medical staff</h2>
           <span className="card-sub">
             {medical.length} staff · every capability is on by default — uncheck to revoke a feature, or deactivate the account to block sign-in.
           </span>

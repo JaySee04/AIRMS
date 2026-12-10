@@ -114,7 +114,7 @@ export default function AthleteProfilePage() {
 
             <div className="card">
               <div className="card-header">
-                <h2 className="card-title" style={{ marginBottom: 0 }}>Latest Screening Snapshot</h2>
+                <h2 className="card-title" style={{ marginBottom: 0 }}>Latest screening</h2>
               </div>
               <div className="kv-grid" style={{ marginTop: 12 }}>
                 <div><span>Overall Activity Score</span><strong>{fmtScore(athlete?.overallActivityScore)}</strong></div>

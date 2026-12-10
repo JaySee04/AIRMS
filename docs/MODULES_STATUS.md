@@ -24,7 +24,7 @@
 > - **Admin `/admin/personnel`** merges the old Coaches + Staff Permissions pages.
 > - **Reports overhaul** — layout bugs fixed, by-gender/by-age slicing added,
 >   **individual-by-name** search, and a new **`/coach/reports`** page.
-> - **Admin dashboard → "Screening Analytics"**: HoloMotion cohort leads, a
+> - **Admin dashboard → "Overview"**: HoloMotion cohort leads, a
 >   previous-vs-latest **screening trend**, and the injury-log analytics moved
 >   below as flagged "actual outcomes" with a screening↔injury **necessity
 >   bridge** (the active-injury floor's effect).
@@ -84,7 +84,7 @@
 >   much athlete data they pulled; downloads are counted *apart from* changes,
 >   since summing them would let an account that only reads outrank the
 >   clinicians. Surfaced at **Admin → Activity Log** (admin + executive) with a
->   PDF export. **Screening Analytics** gained three graphics that show what an
+>   PDF export. **Overview** gained three graphics that show what an
 >   average cannot (§25) — squad body map, risk-vs-movement scatter on median
 >   splits, indicator distribution histogram — plus the 25-cell subitem table
 >   charted at squad level with **left–right asymmetry**, the only bilateral
@@ -92,7 +92,7 @@
 >   (§24: an unscreened quarter is the finding, not an absence), sparse grains
 >   got their own chart types (§26), **seasonality** answers "which quarter is
 >   risky" but **declines to name one below two years of data**, and the
->   **Programme Activity KPI report** (2026-08-11) draws from the same
+>   **Screening Progress KPI report** (2026-08-11) draws from the same
 >   `utils/programmeActivity.js` the page reads so screen and document cannot
 >   quote different KPIs. "Is this change real?" now has a derived answer
 >   (§27: typical error → MDC95), which **declines and says so** on the seeded
@@ -408,7 +408,7 @@ removed with the `Injury` model by the HoloMotion-only cut.
 
 **Deferred (not blocking system use):**
 - ~~**PODIUM vs PELAPIS comparison view**~~ — **BUILT 2026-09-06**
-  (`DESIGN_DECISIONS.md §68`). A panel on Screening Analytics splitting the
+  (`DESIGN_DECISIONS.md §68`). A panel on Overview splitting the
   headline figures by programme, computed from the `points` already on the
   payload so it costs no request. Leads with the caveat that athletes are
   SELECTED into PODIUM, so a gap reflects who was chosen as much as what the
@@ -421,7 +421,7 @@ removed with the `Injury` model by the HoloMotion-only cut.
 
 ## Module 6 — Clinical & Squad Monitoring 🟢
 
-*(Was "Medical Dashboard" before the 2026-07-20 restructure; loses the
+*(Was "Athlete Records" before the 2026-07-20 restructure; loses the
 prevention-insight card and the composite-risk-hero reuse, both removed
 2026-07-20 along with Activity Tracking, their only data source.)*
 

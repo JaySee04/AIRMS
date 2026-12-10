@@ -806,7 +806,7 @@ label:has(> input[type='radio']) {
   margin-top: 6px;
   color: var(--text);
 }
-/* ── Role summary on Add Personnel ──────────────────────────────────────── */
+/* ── Role summary on Add a User ──────────────────────────────────────── */
 .role-note {
   margin-top: var(--sp-xs);
   padding: var(--sp-sm) var(--sp-md);
@@ -4425,7 +4425,7 @@ textarea:focus-visible,
 .decision-open:not(:disabled) .decision-name { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 .decision-open:hover:not(:disabled) .decision-name { text-decoration-color: var(--text-muted); }
 
-/* ── Medical · Sport Assessment (§123, 2026-10-05) ───────────────────────────
+/* ── Medical · Sport Overview (§123, 2026-10-05) ───────────────────────────
    Page-scoped, like .cohort-profile-*: these are this screen's structures, and
    a generic `.data-table` would be a shared contract nothing else signed up to.
    Built from the existing scale — no new font-size or radius literals (§29). */
@@ -5232,6 +5232,20 @@ textarea:focus-visible,
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
 .jump-link:hover { text-decoration-thickness: 2px; }
+/* A sentence-length link (Overview → who needs a screening, §171) must wrap at 320px. */
+.roster-note .jump-link { white-space: normal; }
+/* UAT C4 (§171): "better or worse since the previous screening", in words. */
+.history-verdict {
+  margin: 0 0 var(--sp-md); padding: var(--sp-sm) var(--sp-md);
+  background: var(--bg); border-radius: var(--r-md);
+  font-size: var(--fs-md); line-height: 1.5;
+}
+.history-verdict-word { font-weight: 600; }
+.history-verdict-word--better { color: var(--risk-low-ink); }
+.history-verdict-word--worse { color: var(--risk-high); }
+.history-verdict-word--no-real-change { color: var(--text-muted); }
+/* A target a link scrolls to (§171, D3) clears the sticky topbar. */
+#needs-screening { scroll-margin-top: 96px; }
 /* The eyebrow sits ON the rule, so the heading and the boundary read as one
    mark rather than two competing ones. */
 .decision-zone .section-head { margin-top: 0; }

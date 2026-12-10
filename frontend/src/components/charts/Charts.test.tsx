@@ -218,7 +218,7 @@ describe('PeriodChart — layout follows the number of periods', () => {
     expect(html).toMatch(/periodchart-scoredot[^>]*>\s*<em>73\.8<\/em>/);
   });
 
-  // Programme Activity plots test COUNTS with no band segments at all. The share
+  // Screening Progress plots test COUNTS with no band segments at all. The share
   // view divides a column into its bands, so offered there it rotated the page
   // into one full-height grey block every 10s under a legend describing a mix
   // that was not in the data — and called those tests "athletes".
@@ -237,7 +237,7 @@ describe('PeriodChart — layout follows the number of periods', () => {
   });
 
   it('labels the count axis with the caller’s noun, not "athletes"', () => {
-    // Programme Activity counts tests: an athlete screened twice is two of one
+    // Screening Progress counts tests: an athlete screened twice is two of one
     // and one of the other.
     const html = render(<PeriodChart points={busyQuiet} valueLabel="Tests performed"
       lineLabel="Average indicator" />);
@@ -588,7 +588,7 @@ describe('MetricDeltas — what changed between two periods', () => {
 
   // The within-athlete panel supplies its rows pre-computed, and it must be
   // ordered by the same rule as the two-period one — the two are drawn on the
-  // same page in Programme Activity, and ordering the same six scores two
+  // same page in Screening Progress, and ordering the same six scores two
   // different ways on one screen is the inconsistency this change exists to fix.
   it('keeps the caller\'s order for a supplied delta too', () => {
     const html = render(<MetricDeltas

@@ -68,65 +68,69 @@ const IconPulse = () => (
 //      format, not a subject. This is §33's band-vocabulary rule applied to
 //      navigation.
 //   3. A LABEL NAMES ITS OWN AUDIENCE'S VIEW. `/medical/dashboard` was "Athlete
-//      Dashboard" — the athlete's own page is "My Dashboard", so the clinician's
+//      Dashboard" — the athlete's own page is "My Results", so the clinician's
 //      worklist and roster pane was named after somebody else's screen.
 //
 // Rule 3's first fix was "Clinical Dashboard", which broke rule 2: this role is
 // "Medical Staff" in the topbar, in Chapter 4's actor column and in the role
-// enum, and the user manual already had a "Medical Dashboard" section. A third
-// word for one role is the defect, not the cure. "Medical Dashboard" it is.
+// enum, and the user manual already had a "Athlete Records" section. A third
+// word for one role is the defect, not the cure. "Athlete Records" it is.
 //
 // NOT renamed, deliberately: "Athlete Dashboard & Overall Risk Indicator" is
 // MODULE 1's name in the FDD and Chapter 4, and modules are not renamed here
 // (CLAUDE.md). Only the page label changed; the module keeps its name.
+// RENAMED TO PLAINER WORDS after the UAT (2026-12-10, §171, JC): Overview,
+// Screening Progress, Peer Groups, User Accounts, Upload Screenings, Athlete
+// Records, Sport Overview, My Squad, My Results, My History. The three rules
+// above still hold; only the words changed. The FOUR MODULE NAMES did not.
 const NAV: Record<Role, NavItem[]> = {
   athlete: [
-    { href: '/athlete/dashboard',     label: 'My Dashboard',      icon: <IconHome /> },
-    { href: '/athlete/history',       label: 'Screening History', icon: <IconFileText /> },
-    { href: '/athlete/squad',         label: 'My Squad',          icon: <IconUsers /> },
+    { href: '/athlete/dashboard',     label: 'My Results',          icon: <IconHome /> },
+    { href: '/athlete/history',       label: 'My History',          icon: <IconFileText /> },
+    { href: '/athlete/squad',         label: 'My Squad',            icon: <IconUsers /> },
   ],
   // Medical — the two CLINICAL surfaces and nothing else (§123, 2026-10-05).
   //
-  // "Cohort Norms" and "Screening Import" were here and are gone: the norms are
+  // "Peer Groups" and "Upload Screenings" were here and are gone: the norms are
   // institution-governed (Module 4's owner has always been `admin` in the
   // module table) and the import is an administrative act with a token cost and
   // an audit trail. What is left is the pair a clinician actually works in —
   // one athlete at a time, and one squad at a time.
   //
-  // "Sport Assessment" and admin's "Screening Analytics" are deliberately NOT
+  // "Sport Overview" and admin's "Overview" are deliberately NOT
   // the same label, because they are not the same feature: analytics is the
   // institution with optional filters, this is one sport read clinically —
   // which body parts, which indicators, who to see. Rule 2 forbids two names
   // for one feature, not two names for two.
   medical: [
-    { href: '/medical/dashboard',         label: 'Medical Dashboard', icon: <IconHome />,  perm: 'viewRecords' },
-    { href: '/medical/sport-assessment',  label: 'Sport Assessment',  icon: <IconUsers /> },
+    { href: '/medical/dashboard',         label: 'Athlete Records',     icon: <IconHome />,  perm: 'viewRecords' },
+    { href: '/medical/sport-assessment',  label: 'Sport Overview',      icon: <IconUsers /> },
   ],
   admin: [
-    { href: '/admin/dashboard',   label: 'Screening Analytics', icon: <IconBarChart /> },
-    { href: '/admin/activity',    label: 'Programme Activity',  icon: <IconTrend /> },
-    { href: '/admin/reports',     label: 'Reports',            icon: <IconFileText /> },
-    { href: '/admin/thresholds',  label: 'Cohort Norms',       icon: <IconPulse /> },
-    { href: '/admin/personnel',   label: 'Personnel',          icon: <IconUsers /> },
-    { href: '/admin/data-upload', label: 'Screening Import',   icon: <IconUpload /> },
-    { href: '/admin/audit',       label: 'Activity Log',       icon: <IconFileText /> },
-    // Settings was reachable only from a button on the Cohort Norms page, which
+    { href: '/admin/dashboard',   label: 'Overview',            icon: <IconBarChart /> },
+    { href: '/admin/activity',    label: 'Screening Progress',  icon: <IconTrend /> },
+    { href: '/admin/reports',     label: 'Reports',             icon: <IconFileText /> },
+    { href: '/admin/thresholds',  label: 'Peer Groups',         icon: <IconPulse /> },
+    { href: '/admin/personnel',   label: 'User Accounts',       icon: <IconUsers /> },
+    { href: '/admin/data-upload', label: 'Upload Screenings',      icon: <IconUpload /> },
+    { href: '/admin/audit',       label: 'Activity Log',        icon: <IconFileText /> },
+    // Settings was reachable only from a button on the Peer Groups page, which
     // put the escalation rules, the rescreen interval and the scheduled-mail
     // controls (including Send now) two clicks deep behind a page about
     // something else. Every other admin surface is one click from here.
-    { href: '/admin/settings',    label: 'Settings',           icon: <IconSettings /> },
+    { href: '/admin/settings',    label: 'Settings',            icon: <IconSettings /> },
   ],
   // Coach role (first-class 4th role) — read-only squad readiness for the assigned sport.
   coach: [
-    { href: '/coach/dashboard', label: 'Squad Readiness', icon: <IconPulse /> },
-    { href: '/coach/reports',   label: 'Reports',         icon: <IconFileText /> },
+    { href: '/coach/dashboard', label: 'My Squad',            icon: <IconPulse /> },
+    { href: '/coach/reports',   label: 'Reports',             icon: <IconFileText /> },
   ],
   // Executive — read-only oversight. The admin's two analytics surfaces and the
-  // reports, and nothing that writes: no Cohort Norms, no Personnel, no
-  // Screening Import. The absence of those three entries IS the role.
+  // reports, and nothing that writes: no Peer Groups, no User Accounts, no
+  // Upload Screenings. The absence of those three entries IS the role.
   executive: [
-    { href: '/admin/dashboard', label: 'Screening Analytics', icon: <IconBarChart /> },
-    { href: '/admin/activity',  label: 'Programme Activity',  icon: <IconTrend /> },
+    { href: '/admin/dashboard', label: 'Overview',            icon: <IconBarChart /> },
+    { href: '/admin/activity',  label: 'Screening Progress',  icon: <IconTrend /> },
     { href: '/admin/reports',   label: 'Reports',             icon: <IconFileText /> },
     // Reading the activity log is oversight, not administration — it is the
     // one thing this role exists for.

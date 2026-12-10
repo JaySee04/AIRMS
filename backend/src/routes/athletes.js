@@ -227,7 +227,7 @@ router.get('/meta/sports', auth, rbac('medical', 'admin', 'executive'), requireP
 
 // GET /api/athletes/meta/roster — the roster as a PICKER needs it, and nothing more.
 //
-// Four surfaces (Personnel, the Activity Log, admin Reports and the import
+// Four surfaces (User Accounts, the Activity Log, admin Reports and the import
 // uploader) pull the full `GET /athletes` purely to fill an athlete picker, then
 // filter it client-side. Measured on 62 athletes: **44.2 KB, 28 keys a row**, to
 // use five of them. At the roster sizes `GET /athletes`'s own paging comment
@@ -336,7 +336,7 @@ router.get('/meta/disciplines', auth, rbac('medical', 'admin', 'executive'), req
 // HoloMotion screening data. Declared BEFORE /:id.
 //
 // MEDICAL IS ON THIS LIST SINCE 2026-10-05 (§123), and reusing this endpoint is
-// the whole design of the Sport Assessment page rather than an economy. Everything
+// the whole design of the Sport Overview page rather than an economy. Everything
 // that page needs is already computed here and already honours `?sport=`:
 // `bandDistribution` is the level of risk, `topMyodynamia`/`topTension` are the
 // body parts, `subitems` is the 5×5 region grid with its left/right asymmetry,

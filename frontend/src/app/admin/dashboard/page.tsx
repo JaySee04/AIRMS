@@ -1,13 +1,13 @@
 'use client';
 
-// Admin · Screening Analytics — the CURRENT STATE of the screened population:
+// Admin · Overview — the CURRENT STATE of the screened population:
 // coverage, band distribution, average physical-quality scores, per-indicator
 // risk spread and muscle hotspots. Every panel follows the cohort filters
 // (sport / programme / gender / age), so "by sport / by gender / by age group"
 // (Dr Thung) is the interaction.
 //
 // Change OVER TIME is deliberately not here — it lives on /admin/activity
-// (Programme Activity). One page answers "what state is the squad in?", the
+// (Screening Progress). One page answers "what state is the squad in?", the
 // other "are we screening enough, and is the population moving?". They were
 // briefly one page and it read as two reports stapled together.
 //
@@ -19,6 +19,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import SectionHeading from '@/components/layout/SectionHeading';
 import CohortFilters, { useCohortFilters } from '@/components/admin/CohortFilters';
@@ -265,7 +266,7 @@ export default function AdminDashboard() {
   const bd = cohort?.bandDistribution;
 
   return (
-    <DashboardLayout allowedRoles={['admin', 'executive']} title="Screening Analytics">
+    <DashboardLayout allowedRoles={['admin', 'executive']} title="Overview">
       {error && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}
 
       <CohortFilters
@@ -273,7 +274,7 @@ export default function AdminDashboard() {
         sports={sports}
         disciplines={disciplines}
         showFocus
-        note="Slices every panel below. Programme throughput over time lives on Programme Activity."
+        note="Slices every panel below. Programme throughput over time lives on Screening Progress."
       />
 
       {/* The two figures a clinician can check against the printed report, before
@@ -293,11 +294,19 @@ export default function AdminDashboard() {
             + ' · averages across the filtered group'}
         />
       )}
+      {/* UAT D3 (§171): an administrator asked for never-screened and overdue
+          athletes did not know where to look. The answer, with names, is on
+          Screening Progress; this is the signpost from the landing page. */}
+      <p className="roster-note">
+        <Link className="jump-link" href="/admin/activity#needs-screening">
+          See who needs a screening (never screened or overdue) →
+        </Link>
+      </p>
 
 
       {/* Every other panel here is a snapshot; this is the only one that says
           which way things are moving. Kept to a summary — the full throughput,
-          coverage and retest analysis stays on Programme Activity, which is a
+          coverage and retest analysis stays on Screening Progress, which is a
           separate page on purpose. */}
       <div style={{ marginBottom: 20 }}>
         <TrendStrip query={f.query} />
@@ -432,7 +441,7 @@ export default function AdminDashboard() {
       {programmeCompare && (
         <div className="card" style={{ marginTop: 20 }}>
           <CardHead
-            title="Programme comparison"
+            title="Compare programmes"
             sub="Headline figures by development programme, over the current filters"
             info={(
               <InfoTip label="Why this cannot show that a programme works">
@@ -557,7 +566,7 @@ export default function AdminDashboard() {
       <div className="card-row" style={{ marginTop: 20 }}>
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Physical Quality — which is weakest?</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Weakest physical quality</h2>
             <span className="card-sub">Group averages, 0–100, higher is better</span>
           </div></div>
           {a ? (
@@ -580,7 +589,7 @@ export default function AdminDashboard() {
 
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Exercise Risk Hotspots</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Most common risks</h2>
             <span className="card-sub">Athletes beyond Low per indicator, worst first</span>
           </div></div>
           {cohort ? (
@@ -627,7 +636,7 @@ export default function AdminDashboard() {
       <div className="card-row" style={{ marginTop: 20 }}>
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Most-Flagged Weak Muscles</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Most common weak muscles</h2>
             <span className="card-sub">Myodynamia deficiency · athletes flagged</span>
           </div></div>
           {weakMuscles.length === 0 ? (
@@ -643,7 +652,7 @@ export default function AdminDashboard() {
         </div>
         <div className="card">
           <div className="card-header"><div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Most-Flagged Tight Muscles</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Most common tight muscles</h2>
             <span className="card-sub">Muscle tension · athletes flagged</span>
           </div></div>
           {tightMuscles.length === 0 ? (
@@ -677,7 +686,7 @@ export default function AdminDashboard() {
       <div className="card-row card-row--wide" style={{ marginTop: 20 }}>
       <div className="card">
         <CardHead
-          title="Movement Quality by Region"
+          title="Scores by body region"
           sub={(
             <>
               Group average for each cell of the HoloMotion subitem table · 0–100, higher is better
@@ -734,7 +743,7 @@ export default function AdminDashboard() {
           runs 0–9 and separates ROM from stability cleanly. */}
       <div className="card">
         <CardHead
-          title="Left–Right Asymmetry"
+          title="Left–right differences"
           sub={<>Athletes whose two sides differ by {cohort?.subitems?.notableGapPct ?? 10}% or more · worst first</>}
           info={(
             <InfoTip label="Why a count, and why a side is sometimes withheld">
@@ -843,7 +852,7 @@ export default function AdminDashboard() {
           average cannot show WHICH athletes are poor on both halves of the report. */}
       <div className="card" style={{ marginTop: 20 }}>
         <CardHead
-          title="Risk vs Movement Quality"
+          title="Risk vs movement score"
           sub={<>One dot per athlete, coloured by risk band · lines split at this group&apos;s medians (middle values)</>}
           info={(
             <InfoTip label="What the two axes measure">
@@ -934,7 +943,7 @@ export default function AdminDashboard() {
           the squad at 30 and half at 70. Different squads, different decisions. */}
       <div className="card" style={{ marginTop: 20 }}>
         <CardHead
-          title="Indicator Distribution"
+          title="Spread of risk scores"
           sub={<>Indicator: each athlete scored against their own comparison group · 50 is that group&apos;s average</>}
           info={(
             <InfoTip label="Why the spread is the reading">

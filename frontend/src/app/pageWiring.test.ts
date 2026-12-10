@@ -192,7 +192,7 @@ describe('the UAT fixes are wired into the pages that needed them', () => {
     expect(code('admin/personnel/page.tsx')).toMatch(/'Deactivate account'/);
   });
 
-  it('Cohort Norms says so when nothing is pinned', () => {
+  it('Peer Groups says so when nothing is pinned', () => {
     expect(code('admin/thresholds/page.tsx')).toMatch(/\{!pin && cohorts\.length > 0 && \(/);
   });
 

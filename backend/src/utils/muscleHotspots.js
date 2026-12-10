@@ -3,7 +3,7 @@
 // This counting lived inline in routes/athletes.js as `topMuscles`, and the
 // coach's squad view needs the same answer for one sport. Two copies of "rank
 // the muscles by how many athletes carry the flag" would be two numbers for the
-// same squad: the admin's Screening Analytics, the coach's squad map and the
+// same squad: the admin's Overview, the coach's squad map and the
 // team PDF could each report a different top muscle for Badminton, with nothing
 // to say which was right (SILENT_FAILURES "rules" 8).
 //

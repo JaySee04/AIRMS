@@ -291,26 +291,26 @@ client-side; the API's RBAC above is the real boundary.
 | `/` | public |  |
 | `/accessibility` | public |  |
 | `/activate` | public |  |
-| `/admin/activity` | admin, executive | Programme Activity |
+| `/admin/activity` | admin, executive | Screening Progress |
 | `/admin/audit` | admin, executive | Activity Log |
-| `/admin/dashboard` | admin, executive | Screening Analytics |
-| `/admin/data-upload` | admin | Screening Import |
-| `/admin/personnel` | admin | Personnel |
+| `/admin/dashboard` | admin, executive | Overview |
+| `/admin/data-upload` | admin | Upload Screenings |
+| `/admin/personnel` | admin | User Accounts |
 | `/admin/profile` | admin, executive | My Profile |
 | `/admin/reports` | admin, executive | Reports |
 | `/admin/settings` | admin | Settings |
-| `/admin/thresholds` | admin | Cohort Norms |
-| `/athlete/dashboard` | athlete | My Dashboard |
-| `/athlete/history` | athlete | Screening History |
+| `/admin/thresholds` | admin | Peer Groups |
+| `/athlete/dashboard` | athlete | My Results |
+| `/athlete/history` | athlete | My History |
 | `/athlete/profile` | athlete | My Profile |
 | `/athlete/squad` | athlete | My Squad |
-| `/coach/dashboard` | coach | Squad Readiness |
+| `/coach/dashboard` | coach | My Squad |
 | `/coach/profile` | coach | My Profile |
 | `/coach/reports` | coach | Reports |
 | `/forgot-password` | public |  |
-| `/medical/dashboard` | medical | Medical Dashboard |
+| `/medical/dashboard` | medical | Athlete Records |
 | `/medical/profile` | medical | My Profile |
-| `/medical/sport-assessment` | medical | Sport Assessment |
+| `/medical/sport-assessment` | medical | Sport Overview |
 | `/reset-password` | public |  |
 | `/verify-otp` | public |  |
 

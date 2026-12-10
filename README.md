@@ -160,7 +160,7 @@ catch output that reads as ordinary.
 
 ```powershell
 cd backend;  npx jest              # 76 backend suites
-cd frontend; npx jest              # 34 frontend suites
+cd frontend; npx jest              # 35 frontend suites
 cd frontend; npm run typecheck
 cd frontend; npm run lint
 

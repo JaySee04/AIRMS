@@ -408,7 +408,7 @@ const MUTATIONS = [
     // §163. Nothing is written to the address until it has been READ. The first
     // version skipped "the first run" with a ref, and React's StrictMode runs
     // mount effects twice: the second pass wrote the still-empty value over a
-    // deep link, so Sport Assessment's `?athlete=X&from=Football` lost `from`
+    // deep link, so Sport Overview's `?athlete=X&from=Football` lost `from`
     // and the record offered no way back to the sport. Browser-only for the
     // same reason as the entry above. Verified against `npm run e2e`: removing
     // this line gave 186/189, failing both sport-nav checks.
@@ -652,7 +652,7 @@ const MUTATIONS = [
     test: 'src/app/pageWiring.test.ts',
   },
   {
-    guard: 'uat: Cohort Norms says so when nothing is pinned',
+    guard: 'uat: Peer Groups says so when nothing is pinned',
     why: 'the administrator tester answered "frozen" while nothing was pinned',
     pkg: 'frontend',
     file: 'src/app/admin/thresholds/page.tsx',
@@ -1160,7 +1160,7 @@ const MUTATIONS = [
     why: 'the clinician page was "Athlete Dashboard" in both, named after the athlete\'s screen',
     pkg: 'backend',
     file: '../frontend/src/app/medical/dashboard/page.tsx',
-    find: 'title="Medical Dashboard"',
+    find: 'title="Athlete Records"',
     replace: 'title="Athlete Dashboard"',
     test: 'tests/navigationNames.test.js',
   },
@@ -1169,8 +1169,8 @@ const MUTATIONS = [
     why: '"PDF Reports" for admin and "Reports" for coach — one concept, two names',
     pkg: 'backend',
     file: '../frontend/src/components/layout/Sidebar.tsx',
-    find: "    { href: '/admin/reports',     label: 'Reports',            icon: <IconFileText /> },",
-    replace: "    { href: '/admin/reports',     label: 'PDF Reports',        icon: <IconFileText /> },",
+    find: "    { href: '/admin/reports',     label: 'Reports',             icon: <IconFileText /> },",
+    replace: "    { href: '/admin/reports',     label: 'PDF Reports',         icon: <IconFileText /> },",
     test: 'tests/navigationNames.test.js',
   },
   {

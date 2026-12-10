@@ -131,7 +131,7 @@ const Screening = sequelize.define('Screening', {
   // division as the override, and the reason a second response overwriting the
   // first loses nothing.
   //
-  // An ENUM rather than a free string: Programme Activity counts these, and a
+  // An ENUM rather than a free string: Screening Progress counts these, and a
   // countable field whose values are whatever somebody typed is not countable.
   // The list is generated from shared/facts.js so the column, the route's
   // validation and the picker on screen cannot drift apart.

@@ -256,7 +256,7 @@ describe('the keyboard focus ring', () => {
 // since, by three different surfaces drawing THE SAME NUMBER.
 //
 // "How many athletes are flagged for this muscle" is one aggregate with three
-// readers (admin ranked bars, the coach's hotspot list, Sport Assessment's flag
+// readers (admin ranked bars, the coach's hotspot list, Sport Overview's flag
 // list). Two of the three painted it --risk-moderate: a muscle on 2 of 14
 // athletes and one on 9 of 14 were both the amber that means "needs attention"
 // on the same page, next to a band that means it for real.
@@ -293,7 +293,7 @@ describe('a quantity is never painted in a status hue (§135)', () => {
 
   it.each([
     ['.coach-hotspot-bar > span', "the coach's muscle hotspot bar"],
-    ['.sport-flag-bar > span', "Sport Assessment's muscle flag bar"],
+    ['.sport-flag-bar > span', "Sport Overview's muscle flag bar"],
   ])('%s draws a count in a series colour, not a band colour', (selector) => {
     const fill = fillOf(selector);
     expect(fill).toMatch(/var\(--series-/);

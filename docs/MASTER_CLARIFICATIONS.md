@@ -152,7 +152,7 @@ Full use-case model with the old→new module/UC mapping: `docs/fyp/FYP2_MODULES
 | 3 | Injury & Recovery Logging | medical | → became Module 2 above |
 | 4 | Data Management (HoloMotion PDF) | admin | → split into Modules 3 + 4 above |
 | 5 | Injury Analytics | admin | → became Module 5 above |
-| 6 | Medical Dashboard | medical | → became Module 6 above |
+| 6 | Athlete Records | medical | → became Module 6 above |
 
 **Module 1 (Activity Tracking) status change 2026-07-20.** JC asked to fully
 remove Activity Tracking (sRPE session logging, `/athlete/activity`) — its
@@ -262,10 +262,10 @@ These rules came from JC's Figma mockups and explicit feedback. **Do not deviate
 - **Branding block at top**: `logo1.png` (50×56 sized for clarity) + "AIRMS" title + "SPORTS HEALTH" subtitle in gold
 - **Active link state**: solid gold background (`--brand-gold`), navy text, font-weight 600. **Not** semi-transparent gold — solid
 - Per-role nav items (do NOT include "My Profile" in sidebar nav — it lives in the topbar dropdown):
-  - **athlete**: My Dashboard, Injury Reporting (Activity Tracking removed 2026-07-20, see §4)
-  - **medical**: Medical Dashboard, Sport Assessment. (Cohort Norms and Screening Import were removed on 2026-10-05, §123 — the module table above has always listed Module 4 as admin-owned, and this line disagreed with it. Injury Logging and Self-Report Review went with the 2026-08-02 HoloMotion-only cut.)
-  - **admin**: Screening Analytics, Recovery & Trends, PDF Reports, Cohort Norms, Personnel, Data Uploading
-  - **coach**: Squad Readiness, Reports
+  - **athlete**: My Results, Injury Reporting (Activity Tracking removed 2026-07-20, see §4)
+  - **medical**: Athlete Records, Sport Overview. (Peer Groups and Upload Screenings were removed on 2026-10-05, §123 — the module table above has always listed Module 4 as admin-owned, and this line disagreed with it. Injury Logging and Self-Report Review went with the 2026-08-02 HoloMotion-only cut.)
+  - **admin**: Overview, Recovery & Trends, PDF Reports, Peer Groups, User Accounts, Data Uploading
+  - **coach**: My Squad, Reports
 - Footer at bottom: "AIRMS Prototype v0.2" in muted small text
 
 ### Topbar
@@ -362,7 +362,7 @@ These rules came from JC's Figma mockups and explicit feedback. **Do not deviate
 
 - **`admin` is Dr Thung's role.** The admin surface — cohort norms and their governance, personnel, settings, the activity log, imports — was built at his request, and he is the person expected to sit in it: the stakeholder who has to address what is going on inside the system, not merely read reports about it. This is recorded because the role's PERMISSIONS were documented and its PERSONA was not, and the omission actively misleads: reasoning from "admin can change the norms" alone leads to withholding the account from the very person it was designed for. `executive` is the read-only alternative for someone who wants oversight WITHOUT that responsibility; it is not a safer substitute for the admin.
 
-- **`executive` (5th role, added 2026-08-08 on JC's instruction).** Read-only institutional oversight for a senior non-technical stakeholder: the admin's Screening Analytics and Programme Activity pages, and the three PDF reports. No write access anywhere — no import, no norm editing, no roster or personnel changes, no settings, no Excel backup. Enforced by naming the role explicitly on each permitted route (`rbac('admin', 'executive')`); every other admin route still guards on `admin` alone, and `backend/tests/rbac.test.js` asserts the role cannot stand in for an admin. **Not a "super admin"** — it holds strictly fewer powers than `admin`, so that name would misdescribe it.
+- **`executive` (5th role, added 2026-08-08 on JC's instruction).** Read-only institutional oversight for a senior non-technical stakeholder: the admin's Overview and Screening Progress pages, and the three PDF reports. No write access anywhere — no import, no norm editing, no roster or personnel changes, no settings, no Excel backup. Enforced by naming the role explicitly on each permitted route (`rbac('admin', 'executive')`); every other admin route still guards on `admin` alone, and `backend/tests/rbac.test.js` asserts the role cannot stand in for an admin. **Not a "super admin"** — it holds strictly fewer powers than `admin`, so that name would misdescribe it.
 - The role model: FYP I shipped **3 roles** (athlete / medical / admin). **FYP II promotes `coach` to a first-class 4th role** — read-only and sport-scoped (one sport per coach): squad-readiness board, team-report download, read-only athlete screening detail, and (since 2026-07-23) individual screening-PDF download for athletes in their sport, plus a `/coach/reports` page; managed from `/admin/personnel` (merged Coaches + Staff Permissions, 2026-08-01). Adding *further* roles beyond these four still needs discussion. (Promoted 2026-07-19 from the earlier "experimental spike" framing.)
 - The composite risk model formula (`computeVulnerability`, `personalisedThresholds`, escalation logic) — this is the locked ACWR `risk.ts` model; the FYP II cohort-normed overall indicator (`overallIndicator.js`) is a separate, extensible model
 - The sRPE method for load calculation (`load = duration × intensity`) — **retired 2026-07-20** with Activity Tracking (§4); the formula stays locked/citable for the FYP report even though nothing implements it right now

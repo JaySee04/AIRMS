@@ -3,11 +3,11 @@
 // Admin · Settings. Everything that is not about one particular page: the email
 // surface, the scheduled-mail status and the import alert threshold.
 //
-// The norm-affecting settings moved BACK to the Cohort Norms page on 2026-08-26
+// The norm-affecting settings moved BACK to the Peer Groups page on 2026-08-26
 // (components/admin/NormSettings.tsx) so a knob sits beside the table it moves.
 // The rest stayed here, having been
 // page stays focused on the norm values. Reached from the "Settings" button on
-// Cohort Norms. Admin-only — medical norm-editors never see these knobs.
+// Peer Groups. Admin-only — medical norm-editors never see these knobs.
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
@@ -117,9 +117,9 @@ export default function AdminSettingsPage() {
           Norms" from when Settings was reached only through that page; it has
           had its own sidebar entry since §87, so "back" claimed a history most
           readers never had. The two pages are siblings — the norm-affecting
-          settings live on Cohort Norms — so this names where it goes. */}
+          settings live on Peer Groups — so this names where it goes. */}
       <div style={{ marginBottom: 16 }}>
-        <Link href="/admin/thresholds" className="btn btn-outline btn-sm">Cohort Norms &rarr;</Link>
+        <Link href="/admin/thresholds" className="btn btn-outline btn-sm">Peer Groups &rarr;</Link>
       </div>
 
       {/* HOW THE INSTITUTION'S MAIL AND TRAIL ARE ACTUALLY BEHAVING.
@@ -259,7 +259,7 @@ export default function AdminSettingsPage() {
           {/* A screening programme runs on recall, and a page only tells you
               something when somebody opens it — the wrong shape for a fact that
               decays on its own. This is the interval EVERYTHING reads: the
-              Programme Activity KPI, the KPI PDF and this email. Deliberately
+              Screening Progress KPI, the KPI PDF and this email. Deliberately
               one number rather than a separate reminder threshold, which is how
               an email comes to say "overdue" while the dashboard says
               "current". */}
@@ -298,7 +298,7 @@ export default function AdminSettingsPage() {
             <div className="stat-tile-delta">
               Email admin and medical staff a monthly recall list: who is overdue, and who has never
               been screened &mdash; counted apart, because that one needs a first assessment rather than
-              a call-back. The interval above is the SAME number Programme Activity and the KPI report
+              a call-back. The interval above is the SAME number Screening Progress and the KPI report
               use, so the email cannot disagree with the screen. Individual accounts can opt out on
               their own profile
               {set.rescreen_reminder_last_sent ? ` — last sent ${String(set.rescreen_reminder_last_sent)}` : ' — not sent yet'}

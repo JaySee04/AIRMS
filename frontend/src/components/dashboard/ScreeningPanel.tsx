@@ -303,9 +303,9 @@ export default function ScreeningPanel({
         <div className="card" style={{ marginBottom: 20 }}>
           <div className="card-header">
             <div>
-              <h2 className="card-title" style={{ marginBottom: 0 }}>Physical Fitness Subitem Score</h2>
+              <h2 className="card-title" style={{ marginBottom: 0 }}>Scores by body part</h2>
               <span className="card-sub">
-                HoloMotion&apos;s 0–100 quality scores · higher is better · left and right shown apart
+                HoloMotion&apos;s Physical Fitness Subitem Score · 0–100 quality scores · higher is better · left and right shown apart
               </span>
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function ScreeningPanel({
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
           <div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Exercise Risk Indicators — Sport Thresholds</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Risk indicators for this sport</h2>
             <span className="card-sub">
               Marker shows the indicator on its risk zones · lower is better
               {criticalSet.size > 0 && athlete.sport
@@ -453,9 +453,9 @@ function TrainingPrescription({ prescription }: { prescription: Prescription }) 
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header">
         <div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Training Prescription</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Exercise plan</h2>
           <span className="card-sub">
-            From the HoloMotion report · {prescription.days.length} days, {total} exercises
+            HoloMotion&apos;s Training Prescription · {prescription.days.length} days, {total} exercises
           </span>
         </div>
       </div>
@@ -490,7 +490,7 @@ function LateralSymmetry({ rows }: { rows: SymmetryRow[] }) {
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header">
         <div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Lateral Symmetry</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Left vs right</h2>
           <span className="card-sub">
             {notable.length
               ? `${notable.length} of ${rows.length} regions favour one side`

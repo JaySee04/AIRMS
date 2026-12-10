@@ -175,8 +175,8 @@ describe('what the reminder says', () => {
 
     it('points a coach at their own page, not the admin one', async () => {
       const m = await buildReminder(at(2026, 8, 1, 8), { sport: 'Hockey' });
-      expect(m.text).toContain('Squad Readiness');
-      expect(m.text).not.toContain('Programme Activity');
+      expect(m.text).toContain('My Squad');
+      expect(m.text).not.toContain('Screening Progress');
     });
 
     it('says the squad is current when it is, even if the institute is not', async () => {

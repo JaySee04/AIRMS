@@ -1,6 +1,6 @@
 'use client';
 
-// Medical · Sport Assessment — one sport, read clinically (§123, 2026-10-05).
+// Medical · Sport Overview — one sport, read clinically (§123, 2026-10-05).
 //
 // THE QUESTION THIS ANSWERS. Until now a clinician could read one athlete at a
 // time (the medical dashboard) or download a whole squad as a PDF (the team
@@ -177,7 +177,7 @@ export default function SportAssessmentPage() {
   const small = screened > 0 && screened < SMALL_COHORT;
 
   return (
-    <DashboardLayout allowedRoles={['medical']} requiredPermission="viewRecords" title="Sport Assessment">
+    <DashboardLayout allowedRoles={['medical']} requiredPermission="viewRecords" title="Sport Overview">
       <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--sp-md)', alignItems: 'flex-end' }}>
         <div>
           <label htmlFor="sport-pick" className="sport-field-label">Sport</label>
@@ -299,7 +299,7 @@ export default function SportAssessmentPage() {
                   <p>
                     The side is deliberately not shown here — at squad level &ldquo;how many of my
                     athletes have an iliopsoas problem&rdquo; is one per athlete, not one per side.
-                    Open an athlete on the Medical Dashboard to see which side.
+                    Open an athlete on the Athlete Records to see which side.
                   </p>
                 </InfoTip>
               )}
@@ -529,7 +529,7 @@ export default function SportAssessmentPage() {
                     one it calls watch, because the two scales are not the same question.
                   </p>
                   <p>
-                    A name links to the Medical Dashboard rather than opening a detail view here,
+                    A name links to the Athlete Records rather than opening a detail view here,
                     so reading the record goes through the one audited path.
                   </p>
                 </InfoTip>

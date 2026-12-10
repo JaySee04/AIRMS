@@ -257,7 +257,7 @@ function bar(doc, label, value, max, color, opts = {}) {
   const x = 50; const w = doc.page.width - 100;
   const y = doc.y;
   // The value slot was a fixed 50pt. "58 of 62 (94%)" needs about 70 at 9pt
-  // bold, so on the Programme Activity cover it wrapped and the second line
+  // bold, so on the Screening Progress cover it wrapped and the second line
   // landed on top of the row beneath it. Measure the text and give the bar
   // whatever is left, so a long value shortens the bar instead of colliding.
   const valueText = opts.valueText ?? String(value ?? '—');
@@ -708,7 +708,7 @@ function subitemPriorities(doc, subitems, { count = 5 } = {}) {
 // one, and the population's average indicator as a line across the top. The
 // report had only the table underneath, which lists the same numbers but cannot
 // show the SHAPE — that a quarter halved, or that throughput rose while the
-// average fell. Matches PeriodChart on Programme Activity.
+// average fell. Matches PeriodChart on Screening Progress.
 //
 // Two quantities on one frame, deliberately: columns are a count and the line is
 // a 0-100 score, so they get separate scales and the line is labelled at its
@@ -1152,7 +1152,7 @@ function muscleFigure(doc, subitems, { width = 170, gap = 14 } = {}) {
 // vocabulary is body regions, the squad had no anatomical view at all — the one
 // graphic that answers "where is this squad weak" without reading a table. The
 // means come from aggregateSubitems, the same function behind the heatmap and
-// the Screening Analytics page, so the figure cannot quote a different average
+// the Overview page, so the figure cannot quote a different average
 // from the grid printed beside it.
 function squadMuscleFigure(doc, members, opts = {}) {
   const rows = members

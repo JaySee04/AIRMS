@@ -221,7 +221,7 @@ async function digestPass(now, { force = false } = {}) {
 // ── Rescreen reminder ───────────────────────────────────────────────────────
 // A screening programme runs on recall. Coverage answers "have we ever tested
 // this athlete"; nobody was answering "and is what we hold on them still
-// current". The Programme Activity page shows it, but a page only tells you
+// current". The Screening Progress page shows it, but a page only tells you
 // something when you happen to open it — which is the wrong shape for a fact
 // that decays quietly on its own.
 //
@@ -341,8 +341,8 @@ async function buildReminder(now, { sport = null, recall = null, roster = null }
   }
   L.push('');
   L.push(sport
-    ? 'Your squad\'s screening detail: Coach > Squad Readiness.'
-    : 'Full detail, filterable by squad: Admin > Programme Activity.');
+    ? 'Your squad\'s screening detail: Coach > My Squad.'
+    : 'Full detail, filterable by squad: Admin > Screening Progress.');
   L.push('');
   L.push(SIGNOFF);
 

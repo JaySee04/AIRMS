@@ -134,7 +134,7 @@ describe('ScreeningPanel reads the .screening sub-object', () => {
   describe('lateral symmetry — dark on every page until 2026-09-09', () => {
     it('renders from screening.lateralSymmetry', () => {
       render(<ScreeningPanel athlete={{ ...base, screening: { lateralSymmetry: SYMMETRY_ROWS } }} />);
-      expect(screen.getByText('Lateral Symmetry')).toBeTruthy();
+      expect(screen.getByText('Left vs right')).toBeTruthy();
       // The card's whole reason for existing is naming a SIDE — the body map
       // paints the worse of L/R and discards which one it was.
       expect(screen.getByText(/Left weaker by 12/)).toBeTruthy();

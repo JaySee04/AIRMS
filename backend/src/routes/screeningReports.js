@@ -45,7 +45,7 @@ const {
 
 const router = express.Router();
 
-const KIND_ACTIVITY = 'Programme Activity Report';
+const KIND_ACTIVITY = 'Screening Progress Report';
 
 // Record that a report left the building.
 //
@@ -454,7 +454,7 @@ router.get('/team.pdf', auth, rbac('medical', 'admin', 'coach', 'executive'), re
 });
 
 
-// GET /api/screening-reports/programme-activity.pdf — the Programme Activity KPIs
+// GET /api/screening-reports/programme-activity.pdf — the Screening Progress KPIs
 // as a document.
 //
 // The page answers "how is the screening programme running?" for someone sitting
@@ -478,7 +478,7 @@ router.get('/programme-activity.pdf', auth, rbac('admin', 'executive'), async (r
     if (req.query.sport) nameBits.push(fileSlug(String(req.query.sport)));
     const doc = startDoc(res, `${nameBits.join('_')}_${todayStamp()}.pdf`);
     logDownload(req, KIND_ACTIVITY, { summary: `${scope} · ${grainWord}`, meta: scopeMeta(req.query) });
-    cover(doc, 'Programme Activity Report', `${scope} · ${grainWord} · ${todayStamp()}`);
+    cover(doc, 'Screening Progress Report', `${scope} · ${grainWord} · ${todayStamp()}`);
 
     // ── Headline KPIs ────────────────────────────────────────────────────────
     // Coverage first: everything after it is about the athletes who WERE tested,

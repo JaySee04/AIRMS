@@ -5,7 +5,7 @@
 //
 // Every other panel on that page is a SNAPSHOT: this is the band mix now, these
 // are the average scores now. Whether any of it is getting better or worse was
-// only answerable by leaving for Programme Activity. This puts the direction on
+// only answerable by leaving for Screening Progress. This puts the direction on
 // the page you are already looking at.
 //
 // Deliberately a SUMMARY, not a second copy of that page. JC split the two
@@ -112,7 +112,7 @@ const COMPARED_METRICS: Array<[string, string, boolean]> = [
 
 
 // How many periods fit before this stops being a summary and starts being the
-// Programme Activity page.
+// Screening Progress page.
 const SHOWN = 6;
 
 // Band names + colours come from lib/bands.ts. This file used to declare its own
@@ -158,7 +158,7 @@ export default function TrendStrip({ query }: { query: string }) {
     <div className="card">
       <div className="card-header">
         <div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Direction of travel</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Trends over time</h2>
           <span className="card-sub">
             How HoloMotion&rsquo;s own measurements have moved between periods, for the
             current filters. Switch the period length on the right.
@@ -211,10 +211,10 @@ export default function TrendStrip({ query }: { query: string }) {
 
               It used to draw stacked columns of ATHLETES TESTED with a band-mix
               row beneath them, which was two problems. The headcount duplicated
-              Programme Activity's Screening Throughput — the same figure, from
+              Screening Progress's Screening Throughput — the same figure, from
               the same util, on two pages — and the band mix answered a question
               nobody asked of this card. Both are gone; the headcount lives on
-              Programme Activity, which is the page about whether the programme
+              Screening Progress, which is the page about whether the programme
               is running.
 
               What is left is the comparison itself: first period against last,

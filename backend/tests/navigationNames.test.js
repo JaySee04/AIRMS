@@ -5,7 +5,7 @@
 // disagreed:
 //
 //   * `/medical/dashboard` was labelled **"Athlete Dashboard"** — the athlete's
-//     own page is "My Dashboard", so the clinician's roster and worklist pane was
+//     own page is "My Results", so the clinician's roster and worklist pane was
 //     named after somebody else's screen. The manual meanwhile had a "Medical
 //     Dashboard" section for it, so the document and the app used different
 //     words for the page being documented.
@@ -115,7 +115,7 @@ describe('one name per page, everywhere it is written', () => {
     // other label names the subject the page is about.
     //
     // The HEAD word only — the first version tested the whole label and failed
-    // on "Screening History", "Screening Analytics" and "Screening Import",
+    // on "Screening History", "Overview" and "Upload Screenings",
     // where "screening" is an ordinary noun modifying the head. A rule that
     // rejects three correct labels to catch one wrong one is not the rule.
     Object.values(nav).flat().forEach(({ label }) => {
@@ -140,12 +140,12 @@ describe('one name per page, everywhere it is written', () => {
   });
 
   it('the same feature on two routes is not given two names', () => {
-    // Cohort Norms lives at /admin/thresholds and /medical/cohort-norms, and
+    // Peer Groups lives at /admin/thresholds and /medical/cohort-norms, and
     // report downloading at /admin/reports and /coach/reports. Different
     // routes, one concept each, so one word each.
     const labels = Object.values(nav).flat().map((n) => n.label);
     expect(labels.filter((l) => /report/i.test(l)).every((l) => l === 'Reports')).toBe(true);
-    expect(labels.filter((l) => /norm/i.test(l)).every((l) => l === 'Cohort Norms')).toBe(true);
+    expect(labels.filter((l) => /norm|peer/i.test(l)).every((l) => l === 'Peer Groups')).toBe(true);
   });
 
   it('the topbar title matches the sidebar entry on every page', () => {
@@ -177,7 +177,7 @@ describe('one name per page, everywhere it is written', () => {
       expect(manual).not.toContain(gone);
     });
     // ...and the floor: it still describes a real navigation.
-    expect(manual).toContain('Squad Readiness');
-    expect(manual).toContain('Cohort Norms');
+    expect(manual).toContain('My Squad');
+    expect(manual).toContain('Peer Groups');
   });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-// Coach · Squad Readiness (first-class 4th role, FYP II). Read-only view of the
+// Coach · My Squad (first-class 4th role, FYP II). Read-only view of the
 // athletes in the coach's ONE assigned sport, bucketed into Full-Go /
 // Observation / Restricted straight from each athlete's cohort-normed
 // HoloMotion band — the same indicator the athlete and medical views report, so
@@ -198,7 +198,7 @@ export default function CoachDashboard() {
         const res = await api.get<ReadinessResponse>('/coach/readiness');
         setData(res);
       } catch (e) {
-        setError(e instanceof Error ? e.message : 'Failed to load squad readiness');
+        setError(e instanceof Error ? e.message : 'Failed to load your squad');
       } finally {
         setLoading(false);
       }
@@ -548,7 +548,7 @@ export default function CoachDashboard() {
       screening: view.screening,
     };
     return (
-      <DashboardLayout allowedRoles={['coach']} title="Squad Readiness">
+      <DashboardLayout allowedRoles={['coach']} title="My Squad">
         <BackBar label="Back to squad" onBack={() => setSelectedId(null)} current={selected.name} />
 
         {dlError && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{dlError}</div>}
@@ -641,7 +641,7 @@ export default function CoachDashboard() {
         <div className="card" style={{ marginTop: 20 }}>
           <div className="card-header">
             <div>
-              <h2 className="card-title" style={{ marginBottom: 0 }}>Muscle Assessment Map</h2>
+              <h2 className="card-title" style={{ marginBottom: 0 }}>Body map</h2>
               <span className="card-sub">L = left · R = right · B = both</span>
             </div>
           </div>
@@ -653,7 +653,7 @@ export default function CoachDashboard() {
 
   // ── Roster view ─────────────────────────────────────────────────────────
   return (
-    <DashboardLayout allowedRoles={['coach']} title="Squad Readiness">
+    <DashboardLayout allowedRoles={['coach']} title="My Squad">
       {error && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}
       {dlError && <div role="alert" className="alert alert-error" style={{ marginBottom: 16 }}>{dlError}</div>}
 
@@ -871,7 +871,7 @@ export default function CoachDashboard() {
       {!loading && data?.squad && squadScreened > 0 && (
         <div className="card">
           <CardHead
-            title="Squad muscle assessment map"
+            title="Squad body map"
             sub={<>The whole {data.sport ? `${data.sport} squad` : 'squad'} at once · switch modes on the figure</>}
             info={(
               <InfoTip label="What the figure is showing">
@@ -906,7 +906,7 @@ export default function CoachDashboard() {
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
           <div>
-            <h2 className="card-title" style={{ marginBottom: 0 }}>Squad Readiness Overview</h2>
+            <h2 className="card-title" style={{ marginBottom: 0 }}>Squad at a glance</h2>
             <span className="card-sub">
               {data?.sport ? `Sport: ${data.sport}` : 'No sport assigned to your account yet'}
               {' · '}read-only

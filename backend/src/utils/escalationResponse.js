@@ -1,6 +1,6 @@
 // Did anybody act on the flags? (§103)
 //
-// Programme Activity measured whether the institution was SCREENING — coverage,
+// Screening Progress measured whether the institution was SCREENING — coverage,
 // throughput, recall, change, seasonality. It could not measure whether anybody
 // RESPONDED. A programme that flags nine athletes for immediate assessment and
 // assesses none of them looks, on every panel that existed, exactly like one

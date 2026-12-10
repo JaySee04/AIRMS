@@ -18,6 +18,7 @@ import { BAND_BADGE, BAND_LABEL, BAND_SHORT } from '@/lib/bands';
 // seventeen private `num()` helpers carrying three different contracts, and a
 // one-line alias puts that name straight back.
 import { toNum } from '@/lib/num';
+import { sincePrevious } from '@/lib/screeningChange';
 
 interface ScreeningRow {
   id: number;
@@ -178,16 +179,42 @@ export default function ScreeningHistory({ athleteId, headerAction, canReinstate
 
   const first = rows[rows.length - 1]; // oldest
   const last = rows[0]; // newest
+  // The detectable-change limit per score: measured where the programme has
+  // earned one, otherwise the documented fallback (2) the panels also use.
+  const limitFor = (key: string) =>
+    rel?.scores.find((x) => x.key === key)?.deadBand ?? rel?.fallback ?? 2;
+  const changes = sincePrevious(rows as unknown as Array<Record<string, unknown>>, limitFor);
 
   return (
     <div className="card" style={{ marginBottom: 20 }}>
       <div className="card-header">
         <div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Screening History</h2>
-          <span className="card-sub">Report-to-report progress · newest first</span>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Past screenings</h2>
+          <span className="card-sub">Newest first</span>
         </div>
         {headerAction}
       </div>
+      {/* UAT C4 (§171): the answer to "better or worse since the previous
+          screening?" in words, before any chart. The panels below compare with
+          the FIRST screening, which is a different question. */}
+      <p className="history-verdict" role="status">
+        {changes === null ? (
+          <>Only one screening so far, so there is nothing to compare yet.</>
+        ) : changes.length === 0 ? (
+          <>The two latest screenings have no scores to compare.</>
+        ) : (
+          <>
+            <strong>Since the previous screening ({fmtDate(rows[1].assessedAt)}):</strong>{' '}
+            {changes.map((c, i) => (
+              <span key={c.key}>
+                {i > 0 && ' · '}
+                {c.label} {fmtNum(c.from)} → {fmtNum(c.to)},{' '}
+                <span className={`history-verdict-word history-verdict-word--${c.word.replace(/ /g, '-')}`}>{c.word}</span>
+              </span>
+            ))}
+          </>
+        )}
+      </p>
       {/* The athlete's own trajectory, which the table below has always held but
           never shown as a shape. A row-by-row table answers "what were the
           numbers"; the eye cannot get "is this person trending down" out of it,
@@ -336,7 +363,7 @@ export default function ScreeningHistory({ athleteId, headerAction, canReinstate
             })}
             {rows.length >= 2 && (
               <tr style={{ fontWeight: 600 }}>
-                <td colSpan={2}>Change since first</td>
+                <td colSpan={2}>Change since first screening</td>
                 {(['overallIndicator', ...COLS.map((c) => c.key)] as Array<'overallIndicator' | ScoreKey>).map((key) => {
                   const a = toNum(first[key]);
                   const b = toNum(last[key]);
@@ -358,7 +385,7 @@ export default function ScreeningHistory({ athleteId, headerAction, canReinstate
       {note && <div className="alert" style={{ marginTop: 12 }}>{note}</div>}
       <p className="text-muted" style={{ fontSize: 'var(--fs-sm)', marginTop: 12, marginBottom: 0 }}>
         {rows.length < 2
-          ? 'Only one screening on record — progress deltas appear once a newer report is imported.'
+          ? 'Changes appear here once a newer report is uploaded.'
           : '* = clinician override. Higher is better except Ex. Risks (lower is better).'}
       </p>
     </div>

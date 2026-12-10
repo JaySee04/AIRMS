@@ -276,7 +276,7 @@ describe('drawHolistic — the flagged list says why, and says it in printable c
 
 // Section 30d. The holistic report is the flagship admin document and the one the
 // monthly digest ATTACHES, and it used 4 of the toolkit's 17 drawing primitives:
-// it tabulated the period series that Programme Activity draws as a throughput
+// it tabulated the period series that Screening Progress draws as a throughput
 // chart, and listed as signed numbers the changes that report draws as a chart.
 // Both were added — but "the report still renders" would pass with both removed
 // again, so each is pinned by the caption its own helper writes.
@@ -310,7 +310,7 @@ describe('drawHolistic — draws its programme activity, rather than tabulating 
     // ...and the table is still there. The pairing is the point: the chart
     // answers "is this going up" at a glance, the table is what gets quoted.
     expect(joined).toContain('Avg indicator');
-    expect(joined).toMatch(/Screening Programme Activity/);
+    expect(joined).toMatch(/Screening Progress/);
   });
 
   test('draws the change chart, with its dead-band explanation', async () => {
@@ -333,7 +333,7 @@ describe('drawHolistic — draws its programme activity, rather than tabulating 
 
 // Section 30d. The holistic report is the flagship admin document and the one the
 // monthly digest ATTACHES, and it used 4 of the toolkit's 17 drawing primitives:
-// it tabulated the period series that Programme Activity draws as a throughput
+// it tabulated the period series that Screening Progress draws as a throughput
 // chart, and listed as signed numbers the changes that report draws as a chart.
 // Both were added — but "the report still renders" would pass with both removed
 // again, so each is pinned by the caption its own helper writes.

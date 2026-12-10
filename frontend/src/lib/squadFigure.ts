@@ -1,6 +1,6 @@
 // Turning a squad aggregate into the two props BodyMap reads. One definition.
 //
-// The admin's Screening Analytics and the coach's Sport/Squad view both feed the
+// The admin's Overview and the coach's Sport/Squad view both feed the
 // SAME figure from the SAME server-side aggregate, and until now each reshaped it
 // with its own pair of `useMemo`s — identical logic, two copies, written five
 // weeks apart (§124 added the coach's). That is the drift this codebase keeps

@@ -259,7 +259,7 @@ export default function PdfScreeningUpload() {
   return (
     <>
     <div className="card">
-      <h2 className="card-title">Import HoloMotion Screening Reports</h2>
+      <h2 className="card-title">Upload HoloMotion reports</h2>
 
       {status && status.configured && (
         <div role="status" className="alert alert-info" style={{ marginBottom: 14 }}>
@@ -682,7 +682,7 @@ export default function PdfScreeningUpload() {
       <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Update cohort thresholds">
         <div className="modal">
           <div className="modal-header">
-            <h2 className="card-title" style={{ margin: 0 }}>Update cohort thresholds</h2>
+            <h2 className="card-title" style={{ margin: 0 }}>Update peer group averages</h2>
             <button type="button" className="modal-close" aria-label="Close" onClick={() => setShowThresholdModal(false)}>×</button>
           </div>
           <div className="modal-body">

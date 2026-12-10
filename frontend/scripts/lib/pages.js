@@ -23,7 +23,7 @@ const PAGES = [
   ['admin', '/admin/data-upload'],
   ['admin', '/admin/personnel'],
   ['admin', '/admin/settings'],
-  // Cohort Norms is ADMIN ONLY since §123. Two medical entries were removed
+  // Peer Groups is ADMIN ONLY since §123. Two medical entries were removed
   // here — one for this route and one for the medical re-export of it, which is
   // deleted. Either would now sweep a redirect and report it clean, which is
   // the phantom-page failure contrastPages.test.ts exists to catch (§121.8).

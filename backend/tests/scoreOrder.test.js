@@ -14,7 +14,7 @@
 // reads each copy as TEXT and pins its KEY order to the backend's.
 //
 // THE ORDER IS PINNED EVERYWHERE; THE LABELS ARE PINNED WHERE THE SURFACE IS THE
-// SAME. TrendStrip and the Programme Activity panel draw the same six rows from
+// SAME. TrendStrip and the Screening Progress panel draw the same six rows from
 // the same six numbers on two admin screens, so their wording must match the
 // backend's exactly — it did not, and one measure had two names ("Exercise
 // risks" / "Exercise Risks", "Indicator" / "Overall indicator"), which is §33's

@@ -91,18 +91,18 @@ became first-class on 2026-07-19 and executive was added on 2026-08-08.
 
 | Athlete | Medical | Admin | Coach | Executive |
 |---|---|---|---|---|
-| My Dashboard | Medical Dashboard | Screening Analytics | Squad Readiness | Screening Analytics |
-| Screening History | Sport Assessment | Programme Activity | Reports | Programme Activity |
+| My Results | Athlete Records | Overview | My Squad | Overview |
+| My History | Sport Overview | Screening Progress | Reports | Screening Progress |
 | My Squad |  | Reports |  | Reports |
-|  |  | Cohort Norms |  | Activity Log |
-|  |  | Personnel |  |  |
-|  |  | Screening Import |  |  |
+|  |  | Peer Groups |  | Activity Log |
+|  |  | User Accounts |  |  |
+|  |  | Upload Screenings |  |  |
 |  |  | Activity Log |  |  |
 |  |  | Settings |  |  |
 
 The executive list is the admin's two analytics surfaces plus reports and the
-activity log, and **nothing that writes** — no Cohort Norms, no Personnel, no
-Screening Import. The absence of those three entries is the role.
+activity log, and **nothing that writes** — no Peer Groups, no User Accounts, no
+Upload Screenings. The absence of those three entries is the role.
 
 Medical nav links are hidden individually when an admin has revoked that capability for the staff member (see §15).
 
@@ -111,7 +111,7 @@ Medical nav links are hidden individually when an admin has revoked that capabil
 ### Topbar
 
 60px sticky top bar visible on every authenticated page:
-- **Left**: page title (e.g. "My Dashboard", "Medical Dashboard") — always the same words as that page's sidebar entry, pinned by `backend/tests/navigationNames.test.js`
+- **Left**: page title (e.g. "My Results", "Athlete Records") — always the same words as that page's sidebar entry, pinned by `backend/tests/navigationNames.test.js`
 - **Right**:
   - Stacked "Signed in as" + bold role name
   - Theme toggle (rounded-rectangle button, sun/moon icon, persists to `localStorage`)
@@ -123,7 +123,7 @@ The initials avatar filters out honorifics — e.g. "Dr. Lim Wei Han" displays a
 ### Getting back (2026-10-13)
 
 Two pages open an athlete **inside themselves** rather than on a new page: the
-**Medical Dashboard** and **Squad Readiness**. In both:
+**Athlete Records** and **My Squad**. In both:
 
 - A **back bar** sits at the top of the open record — **"← Back to worklist"**
   (medical) or **"← Back to squad"** (coach) — with the athlete's name at the
@@ -136,12 +136,12 @@ Two pages open an athlete **inside themselves** rather than on a new page: the
 - Clicking the **sidebar entry for the page you are on** returns it to its start
   and closes any open record.
 
-**From Sport Assessment.** Opening an athlete from *Who to see first* adds a
+**From Sport Overview.** Opening an athlete from *Who to see first* adds a
 second button, **"← Back to *Sport* assessment"**, which returns to the sport you
 were reading. The browser's back button does the same, and the chosen sport is
 kept in the address (`?sport=`).
 
-On **Settings**, the link to Cohort Norms is a plain cross-link (**"Cohort
+On **Settings**, the link to Peer Groups is a plain cross-link (**"Cohort
 Norms →"**); both pages are in the sidebar.
 
 ### Accessibility (2026-10-14)
@@ -212,7 +212,7 @@ training-load input: [`docs/fyp/ACWR_REBUILD.md`](fyp/ACWR_REBUILD.md).
 
 ---
 
-## 4. My Dashboard — `/athlete/dashboard` (Athlete only)
+## 4. My Results — `/athlete/dashboard` (Athlete only)
 
 The athlete's home page. Vertical sections from top to bottom:
 
@@ -249,7 +249,7 @@ The athlete's latest ingested report, read against its thresholds (full detail i
 - **Eight indicator threshold strips** — each indicator on tinted OK/Watch/High zones with a marker at the value, coloured by the zone it lands in; the athlete's sport-critical regions are starred
 - Athletes with no ingested report see a "no screening ingested yet" state
 
-### 4.4 Muscle Assessment Map
+### 4.4 Body map
 
 **Front + back** anatomical figures side-by-side, laid out the way the HoloMotion
 report prints its Muscle Imbalance page. Figure adapted from the MIT-licensed
@@ -330,7 +330,7 @@ Chapter 4.
 
 ---
 
-## 8. Medical Dashboard — `/medical/dashboard`
+## 8. Athlete Records — `/medical/dashboard`
 
 The medical staff's home page — **search → select athlete → see their full risk picture**.
 
@@ -346,7 +346,7 @@ renders in the right pane:
 - **Sport-Critical Screening Alert** — the same banner the athlete sees, flagging a sport-important body region that's out of screening range (see [§13](#13-sport-critical-screening-alerts))
 - **Risk Indicators radar** — identical to the athlete dashboard
 - **HoloMotion Screening panel** — the same tier-ticked gauges + indicator threshold strips the athlete sees (see [§14](#14-screening-panel--embedded-on-the-dashboards))
-- **Muscle Assessment Map** — front + back silhouette with flagged regions, plus the granular flag cards below
+- **Body map** — front + back silhouette with flagged regions, plus the granular flag cards below
 - **Sport Context** and the **Injury History** list with severity-coloured recovery status badges
 
 The medical view is intentionally **read-only** for the screening data. Edits flow through Module 3 (data re-upload).
@@ -355,7 +355,7 @@ The medical view is intentionally **read-only** for the screening data. Edits fl
 
 ---
 
-## 9. Screening Analytics (Admin) — `/admin/dashboard`
+## 9. Overview (Admin) — `/admin/dashboard`
 
 > **Rewritten 2026-08-18.** This page was "Injury Analytics" and charted injury
 > cases by body part / type / month. The injury half of Module 5 went with the
@@ -377,7 +377,7 @@ the two pages is meaningful — "Badminton · Female" means the same on both.
 top appear *only while a region focus is set*; everything below them is always
 there.
 
-- **Direction of travel** — the only panel on this page that says which *way*
+- **Trends over time** — the only panel on this page that says which *way*
   things are moving; every other one is a snapshot. Athletes tested and their
   band mix over recent periods, at a grain you pick — and each grain is labelled
   with how many periods it would draw, so quarterly and yearly announce their own
@@ -401,7 +401,7 @@ there.
     with only two the comparison is the whole content.
 
   Deliberately a summary: full throughput, coverage and retest analysis lives on
-  **Programme Activity**, which is a separate page on purpose. The movement arrow
+  **Screening Progress**, which is a separate page on purpose. The movement arrow
   is coloured by the API’s own verdict, never by the sign of the number — a small
   move reads as *steady*, and Exercise Risks improve by going **down**.
 - **Focus · ⟨indicator⟩** *(focus set)* — the same cohort read through one
@@ -416,34 +416,34 @@ there.
   from where the problem is to who has it.
 - **Where the squad stands** — band distribution (green / amber / red), every
   slice carrying its count and share, so meaning is never colour-alone.
-- **Physical Quality — which is weakest?** — the four top-level movement averages
+- **Weakest physical quality** — the four top-level movement averages
   (Total, ROM, Stability, Symmetry) on a **zoomed** axis. They cluster within a
   few points of each other, so a 0–100 track drew four identical bars and hid the
   only thing the panel is for; the dot plot states its own zoom, so the
   exaggeration is declared rather than smuggled.
-- **Exercise Risk Hotspots** — how many athletes sit **beyond Low** on each of the
+- **Most common risks** — how many athletes sit **beyond Low** on each of the
   seven shown indicators, worst first, all rows on one shared count axis so
   “Ankle 13” and “Neck 6” can be compared by eye. Athletes at Low are not drawn —
   the bar is the problem, not the population. This is the panel the holistic PDF
   prints under the same name (§37d); it is one panel, not two.
-- **Most-Flagged Weak Muscles** / **Most-Flagged Tight Muscles** — myodynamia and
+- **Most common weak muscles** / **Most common tight muscles** — myodynamia and
   tension hotspots, side by side. Two lists rather than one colour-coded list on
   purpose: weak and tight are **opposite findings**, not two points on a severity
   scale, so the heading carries the meaning and the colour carries none.
-- **Movement Quality by Region** — the 5 × 5 subitem heatmap, tier-coloured on
+- **Scores by body region** — the 5 × 5 subitem heatmap, tier-coloured on
   HoloMotion’s own 60/75/85 bands.
-- **Left–Right Asymmetry** — the only bilateral data the instrument carries, and
+- **Left–right differences** — the only bilateral data the instrument carries, and
   previously collapsed three different ways. Reports the **count of athletes
   with a ≥10-point gap** rather than a mean gap, because the means are flat at
   3–4 everywhere while the counts run 0–9.
 - **Squad Body Map** — the licensed anatomical figure fed the **cohort mean**
   subitem readings. Added because the product’s whole vocabulary is body regions
   and the squad had no anatomical view.
-- **Risk vs Movement Quality** — a scatter with quadrants split on the cohort
+- **Risk vs movement score** — a scatter with quadrants split on the cohort
   **medians**. Total Score and Exercise Risks measure different halves of the
   report, so an athlete can move well and still score risky; **13 seeded
   athletes do**, and no averaged panel surfaces them.
-- **Indicator Distribution** — histogram of the cohort-normed indicator. A mean
+- **Spread of risk scores** — histogram of the cohort-normed indicator. A mean
   of 50 is produced equally by everyone scoring 50 and by half scoring 30 and
   half 70.
 
@@ -504,7 +504,7 @@ Accessed from the topbar avatar dropdown's "My Profile" link. Both pages share t
 
 ---
 
-## 12. Screening Import — `/admin/data-upload` and `/medical/data-upload`
+## 12. Upload Screenings — `/admin/data-upload` and `/medical/data-upload`
 
 Screening data enters SPIRiT one way: **importing HoloMotion report PDFs** — the artefact Dr Thung's real workflow produces. HoloMotion reports are image-only PDFs (no text layer), so the system renders their pages and a vision model reads them. *(The original Excel import was retired 2026-07-12; its code is archived in `archive/excel-upload/`. The Excel backup **export** in §12.2 is unaffected.)*
 
@@ -534,7 +534,7 @@ A sport-aware injury alert shown on the **athlete** and **medical** dashboards. 
 
 **What you see:** a red (High) or amber (Watch) banner at the top of the dashboard listing each flagged region with a Watch/High chip and the value; sport-critical entries are marked, and the banner ends with a one-line recommended action matched to the severity. The banner is hidden entirely when nothing is out of range. It is informational and does not change the composite-risk classification.
 
-The coach Squad Readiness table's Screening column also distinguishes athletes with **no ingested screening** (shown as *no data*) from athletes whose screening is simply in range (shown as —).
+The coach My Squad table's Screening column also distinguishes athletes with **no ingested screening** (shown as *no data*) from athletes whose screening is simply in range (shown as —).
 
 ---
 
@@ -552,7 +552,7 @@ The athlete's latest HoloMotion screening lives directly on the **athlete dashbo
 
 ---
 
-## 15. Personnel (Admin) — `/admin/personnel`
+## 15. User Accounts (Admin) — `/admin/personnel`
 
 > **Route renamed.** This page was `/admin/staff` in earlier builds; that URL no
 > longer exists. It also now manages **all** staff accounts (create, edit,
@@ -619,7 +619,7 @@ So an athlete with a decent raw score who is nonetheless below their peers and a
 
 ---
 
-## 17. Cohort Norms & Settings (Admin) — `/admin/thresholds`
+## 17. Peer Groups & Settings (Admin) — `/admin/thresholds`
 
 Where the admin approves the reference norms every indicator is measured against.
 
@@ -691,7 +691,7 @@ which one account can mute another's** clinical alerts.
 
 These surfaces existed in the app but had never been written up here.
 
-### 21.1 Programme Activity — `/admin/activity` (admin + executive)
+### 21.1 Screening Progress — `/admin/activity` (admin + executive)
 
 The institution's screening programme over **time**, as opposed to §9's snapshot
 of the current squad.
@@ -711,7 +711,7 @@ of the current squad.
   number (exercise risks improve by falling) while the printed figure keeps its
   true sign. The shaded band either side of centre is change too small to be
   told from measurement error; a bar drawn as an outline sits inside it.
-- **Seasonality** — every screening pooled by quarter of the year with the year
+- **Riskiest time of year** (seasonality) — every screening pooled by quarter of the year with the year
   discarded ("which quarter is the risky one"). It **declines to name a season
   below two years of data** and says so before the table.
 - **Download** the whole thing as `programme-activity.pdf`, drawn from the same
@@ -740,7 +740,7 @@ Institution-wide switches: minimum cohort size and tier fallback, the two
 escalation rules, alert on/off and the band that triggers one, the monthly
 digest, and the **rescreen interval** (2 / 3 / 4 / 6 / 9 months or 1 year).
 
-### 21.4 Cohort Norms — `/medical/cohort-norms` (medical, with `editCohortNorms`)
+### 21.4 Peer Groups — `/medical/cohort-norms` (medical, with `editCohortNorms`)
 
 The clinician-facing view of the norms an athlete is scored against: current
 cohorts and their `n`, the membership panel (who is in, who is excluded and
@@ -903,12 +903,12 @@ Short entries for surfaces documented in full elsewhere.
 - **Watchlist** (medical + admin). Your own shortlist of athletes, private to you,
   toggled from the athlete header. Not audited — it is a working note, and opening
   the record is still recorded.
-- **Seasonality panel** (`/admin/activity`). Which quarter of the year carries the
+- **Riskiest time of year panel** (`/admin/activity`). Which quarter of the year carries the
   risk, ranked by the **share** of flagged screenings rather than the count. It
   **refuses to name a quarter** below two years of data, because one year cannot
   separate a season from the quarter the weaker squads happened to be screened in.
   A quarter with no screening reads "not screened", never 0%.
-- **Programme comparison** (`/admin/dashboard`). PODIUM against PELAPIS, with the
+- **Compare programmes** (`/admin/dashboard`). PODIUM against PELAPIS, with the
   caveat above the table: athletes are **selected into** PODIUM, so a gap reflects
   who was chosen at least as much as what the programme did.
 - **Roster paging** (API). `GET /athletes` accepts `limit` and `offset` and always
@@ -917,4 +917,4 @@ Short entries for surfaces documented in full elsewhere.
   changed.
 
 
-*Last updated: 2026-09-13 — **§15 rewritten.** The Personnel section had never covered account creation at all: the page grew invitations on 2026-08-23 and this manual still described only the medical-permission checkboxes. Now §15.1 (creating a staff account — the two routes in, the 24-hour single-use code, the five-attempt ceiling, and why Resend disappears once an account is in use), §15.2 (**Athlete logins** — athletes had no way to obtain an account before 2026-09-13, and are now invited from the roster so the account is bound to their record rather than to a typed IC, with the address confirmed before anything sends) and §15.3 (the medical capability layer, unchanged). Previous: 2026-09-10 — **§22 and §23 added.** §22 documents the decision-support panel now on the Medical and Coach dashboards: the ranked worklist and how its order is decided, the claim it deliberately refuses to make, the difference between "mark reviewed" (a private bookmark) and a band override (an audited clinical decision), the rolling window and why it is not a per-user marker, and the compare table with the caveat that it compares readings rather than readiness. §23 covers seven surfaces built since the last revision that had no entry here: the report summary card, lateral symmetry and training prescription (both of which drew nothing on any page until 2026-09-09), the roster cohort verdict, the watchlist, the seasonality panel, the PODIUM/PELAPIS comparison and roster paging. Previous: 2026-08-18 — **brought back in step with the app after four months of drift.** This manual had been describing pages that no longer exist: `/athlete/injury-report`, `/medical/injury-log` and `/medical/review-reports` (all removed by the HoloMotion-only cut on 2026-08-02) had full sections, `/admin/staff` and `/admin/coaches` were cited as live routes, and §9 documented an Injury Analytics page whose KPIs and three charts had gone with the same cut. Those are corrected or replaced with dated removal records rather than deleted silently. Added: the five-role demo table (`coach` and `executive` were missing entirely), the IC number as the athlete key (it still said `ATH0001`), the rewritten §9 Screening Analytics, and §21 covering six surfaces that existed in the app but had never been written up — Programme Activity, the Activity Log, Settings, Cohort Norms, athlete History/My Squad and coach reports — plus the rescreen reminders, the monthly digest and the per-user email opt-out in §20. Previous: 2026-07-20 (later same day) — **the six FDD modules restructured** after Activity Tracking's removal (below): rather than leave a hole at "Module 1" or drop to five modules, the surviving feature set was redistributed across a fresh six (old Data Management split into Screening Data Ingestion and Cohort Norms & Governance). Module numbers used elsewhere in this manual's prose now refer to the **new** numbering — see `docs/fyp/FYP2_MODULES_USECASES.md` Appendix B if you're holding an older reference. Previous (2026-07-20, earlier same day): **Activity Tracking (then Module 1) removed entirely.** §3 rewritten as a retirement notice; §4.5 (Recent Activity table) removed from the athlete dashboard; §8 (medical dashboard) loses its Recent Activity table, Recovery baseline card, and Prevention insight card — all consumed data only that module produced. `risk.ts` (composite model, §6/§16 machinery) is unchanged code-wise but now has no live callers. Previous: 2026-07-16 — **ACWR removed from every dashboard.** §4 rewritten: the cohort-normed indicator is now the single risk verdict (§4.1 hero, paired with the §4.2 radar); the composite ACWR hero, load stat tiles and Workload Trend chart are gone from athlete + medical, and the coach's readiness now derives from the HoloMotion band (§20). Lumbar Disc Herniation removed from the radar, threshold strips, cohort chart and alerts (it was being shown against Dr Thung's requirement). Previous: 2026-07-14 — FYP II screening-centred redesign: §16 (cohort-normed overall indicator), §17 (admin cohort thresholds + settings), §18 (clinician override), §19 (three screening PDF reports), §20 (import-commit email alerts + coach view). Earlier: 2026-07-06 — §14 dashboard-embedded screening panel; §15 permission revocations vanish features; five-step injury intake. 2026-06-28 (HoloMotion PDF import, backup, staff permissions).*
+*Last updated: 2026-09-13 — **§15 rewritten.** The User Accounts section had never covered account creation at all: the page grew invitations on 2026-08-23 and this manual still described only the medical-permission checkboxes. Now §15.1 (creating a staff account — the two routes in, the 24-hour single-use code, the five-attempt ceiling, and why Resend disappears once an account is in use), §15.2 (**Athlete logins** — athletes had no way to obtain an account before 2026-09-13, and are now invited from the roster so the account is bound to their record rather than to a typed IC, with the address confirmed before anything sends) and §15.3 (the medical capability layer, unchanged). Previous: 2026-09-10 — **§22 and §23 added.** §22 documents the decision-support panel now on the Medical and Coach dashboards: the ranked worklist and how its order is decided, the claim it deliberately refuses to make, the difference between "mark reviewed" (a private bookmark) and a band override (an audited clinical decision), the rolling window and why it is not a per-user marker, and the compare table with the caveat that it compares readings rather than readiness. §23 covers seven surfaces built since the last revision that had no entry here: the report summary card, lateral symmetry and training prescription (both of which drew nothing on any page until 2026-09-09), the roster cohort verdict, the watchlist, the seasonality panel, the PODIUM/PELAPIS comparison and roster paging. Previous: 2026-08-18 — **brought back in step with the app after four months of drift.** This manual had been describing pages that no longer exist: `/athlete/injury-report`, `/medical/injury-log` and `/medical/review-reports` (all removed by the HoloMotion-only cut on 2026-08-02) had full sections, `/admin/staff` and `/admin/coaches` were cited as live routes, and §9 documented an Injury Analytics page whose KPIs and three charts had gone with the same cut. Those are corrected or replaced with dated removal records rather than deleted silently. Added: the five-role demo table (`coach` and `executive` were missing entirely), the IC number as the athlete key (it still said `ATH0001`), the rewritten §9 Overview, and §21 covering six surfaces that existed in the app but had never been written up — Screening Progress, the Activity Log, Settings, Peer Groups, athlete History/My Squad and coach reports — plus the rescreen reminders, the monthly digest and the per-user email opt-out in §20. Previous: 2026-07-20 (later same day) — **the six FDD modules restructured** after Activity Tracking's removal (below): rather than leave a hole at "Module 1" or drop to five modules, the surviving feature set was redistributed across a fresh six (old Data Management split into Screening Data Ingestion and Cohort Norms & Governance). Module numbers used elsewhere in this manual's prose now refer to the **new** numbering — see `docs/fyp/FYP2_MODULES_USECASES.md` Appendix B if you're holding an older reference. Previous (2026-07-20, earlier same day): **Activity Tracking (then Module 1) removed entirely.** §3 rewritten as a retirement notice; §4.5 (Recent Activity table) removed from the athlete dashboard; §8 (medical dashboard) loses its Recent Activity table, Recovery baseline card, and Prevention insight card — all consumed data only that module produced. `risk.ts` (composite model, §6/§16 machinery) is unchanged code-wise but now has no live callers. Previous: 2026-07-16 — **ACWR removed from every dashboard.** §4 rewritten: the cohort-normed indicator is now the single risk verdict (§4.1 hero, paired with the §4.2 radar); the composite ACWR hero, load stat tiles and Workload Trend chart are gone from athlete + medical, and the coach's readiness now derives from the HoloMotion band (§20). Lumbar Disc Herniation removed from the radar, threshold strips, cohort chart and alerts (it was being shown against Dr Thung's requirement). Previous: 2026-07-14 — FYP II screening-centred redesign: §16 (cohort-normed overall indicator), §17 (admin cohort thresholds + settings), §18 (clinician override), §19 (three screening PDF reports), §20 (import-commit email alerts + coach view). Earlier: 2026-07-06 — §14 dashboard-embedded screening panel; §15 permission revocations vanish features; five-step injury intake. 2026-06-28 (HoloMotion PDF import, backup, staff permissions).*

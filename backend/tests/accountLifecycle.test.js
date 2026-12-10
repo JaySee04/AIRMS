@@ -2,7 +2,7 @@
 //
 // These protect against an institution locking itself out of its own system —
 // a state with no route back through the interface, only through the database.
-// Both are one click away on the Personnel page, so both are asserted rather
+// Both are one click away on the User Accounts page, so both are asserted rather
 // than left to reviewer discipline.
 //
 // The route body is exercised directly against mocked models: this is the same
@@ -115,7 +115,7 @@ describe('the route still carries these guards', () => {
 
 // ── the two packages' role lists ────────────────────────────────────────────
 // Which roles an administrator may create is decided twice: INVITABLE_ROLES
-// here, and the Role union plus the <option> list on the Personnel page. There
+// here, and the Role union plus the <option> list on the User Accounts page. There
 // is no shared types package, so nothing makes them agree.
 //
 // The drift is SILENT in one direction and only that one. Adding a role to the

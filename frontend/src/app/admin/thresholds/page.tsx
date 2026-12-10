@@ -1,6 +1,6 @@
 'use client';
 
-// Admin · Cohort Norms — the reference distribution every athlete's overall
+// Admin · Peer Groups — the reference distribution every athlete's overall
 // risk indicator is z-scored against (redesign spec §6). A norm auto-generates
 // and goes LIVE on every HoloMotion import (it's the cohort average by
 // definition); the admin (or a permitted medical lead, via the API) can edit a
@@ -340,7 +340,7 @@ export default function CohortThresholdsPage() {
   const shownCohorts = showBelowMin || highlightIds.size > 0 ? cohorts : usable;
 
   return (
-    <DashboardLayout allowedRoles={['admin']} title="Cohort Norms">
+    <DashboardLayout allowedRoles={['admin']} title="Peer Groups">
       {notice}
       {/* A pin changes what every number on this page MEANS — they are held,
           not current — so it is announced before any of them, not in the
@@ -394,7 +394,7 @@ export default function CohortThresholdsPage() {
           below), so this page stays focused on the norms themselves. */}
       <div className="card">
         <div className="card-header"><div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Cohort Norms</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Peer Groups</h2>
           <span className="card-sub">
             {usable.length} of {cohorts.length} cohorts have enough athletes (n ≥ {Number(set.min_cohort_n ?? 5)}) to drive the indicator.
             Each norm auto-generates on import; edited norms that new data has moved are flagged <strong>review · new data</strong>.
@@ -635,7 +635,7 @@ export default function CohortThresholdsPage() {
       {/* Saved norm versions (B1) — name the current norm set, restore it later. */}
       <div className="card" style={{ marginTop: 20 }}>
         <div className="card-header"><div>
-          <h2 className="card-title" style={{ marginBottom: 0 }}>Saved norm versions</h2>
+          <h2 className="card-title" style={{ marginBottom: 0 }}>Saved versions</h2>
           <span className="card-sub">Snapshot the current norms under a name. <strong>Restore</strong> puts a set back once; <strong>Pin</strong> makes it the set in force, so imports stop moving the norms until you release it.{!isAdmin && ' Pinning, restoring and deleting are admin-only.'}</span>
         </div></div>
         <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>

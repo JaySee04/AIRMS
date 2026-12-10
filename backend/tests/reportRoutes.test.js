@@ -372,7 +372,7 @@ describe('the institutional reports print the filters that narrowed them', () =>
     });
     // The cover carries the scope, and `scopeMeta` carries it into the trail —
     // the document and the audit row have to agree about what was pulled.
-    expect(joined).toMatch(/Programme Activity Report/);
+    expect(joined).toMatch(/Screening Progress Report/);
     expect(joined).toMatch(/Badminton/);
     expect(joined).toMatch(/Monthly/);
     expect(mockAudited[0].meta).toMatchObject({ sport: 'Badminton', grain: 'month' });
@@ -434,7 +434,7 @@ describe('GET /audit', () => {
 // routing, refusals and the audit trail — and leaves the DRAWING bodies
 // untouched, because each is behind an `if (rows.length)`. On this file that was
 // most of the uncovered statements, and it is the half where the defects have
-// actually been: section 105 shipped a release where the Programme Activity
+// actually been: section 105 shipped a release where the Screening Progress
 // document quoted a POORER set of KPIs than the page it mirrors, section 30b had
 // `bar()`'s value column overprinting the row beneath it, and both were found by
 // printing six reports and READING them rather than by any test.

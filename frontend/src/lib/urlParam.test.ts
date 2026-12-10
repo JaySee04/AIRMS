@@ -4,7 +4,7 @@ import { paramFromSearch, paramMatchesSearch, paramSearch } from './urlParam';
 // It was not, until 2026-10-12 — opening a record changed nothing, so the back
 // button left the page and `?athlete=` outlived "Back to worklist" (§161).
 // §163 made the helpers take the parameter's name, so the coach's drill-down
-// and Sport Assessment's sport ride on the same definition; the cases below
+// and Sport Overview's sport ride on the same definition; the cases below
 // are §161's, run against the name the medical page uses.
 const A = 'athlete';
 
@@ -90,7 +90,7 @@ describe('paramMatchesSearch', () => {
 
 describe('the parameter NAME is respected (§163)', () => {
   // Generalising from `athlete` is only safe if one page's state cannot be read
-  // as another's. Sport Assessment's `?sport=` must not open a record on the
+  // as another's. Sport Overview's `?sport=` must not open a record on the
   // medical dashboard, and a medical deep link must not pick a sport.
   it('reads only the parameter it is asked for', () => {
     expect(paramFromSearch('sport', '?athlete=123')).toBeNull();

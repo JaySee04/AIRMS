@@ -129,6 +129,16 @@ export default function AuditPage() {
   // result set that now has one page.
   useEffect(() => { setOffset(0); }, [action, actorName, athleteId, from, to]);
 
+  // UAT D5 (§171): "who last imported a report, and when?" was answered by
+  // reading the newest row of the log, which is usually a record being OPENED,
+  // not an import. One fetch, independent of the filters below.
+  const [lastImport, setLastImport] = useState<Entry | null | undefined>(undefined);
+  useEffect(() => {
+    api.get<Payload>('/audit?action=screening.import&limit=1&offset=0')
+      .then((p) => setLastImport(p.entries[0] ?? null))
+      .catch(() => setLastImport(undefined));
+  }, []);
+
   const athleteName = roster.find((a) => a.athleteId === athleteId)?.name ?? athleteId;
 
   const entries = data?.entries ?? [];
@@ -151,6 +161,23 @@ export default function AuditPage() {
             </span>
           </div>
         </div>
+
+        {lastImport !== undefined && (
+          <p className="history-verdict" role="status">
+            {lastImport === null ? (
+              <>No report has been uploaded yet.</>
+            ) : (
+              <>
+                <strong>Latest report upload:</strong> {lastImport.actor}, {fmt(lastImport.at)}
+                {lastImport.summary ? <> · {lastImport.summary}</> : null}
+                {' '}
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => setAction('screening.import')}>
+                  Show uploads only
+                </button>
+              </>
+            )}
+          </p>
+        )}
 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end', marginBottom: 14 }}>
           <label style={{ fontSize: 'var(--fs-sm)' }}>

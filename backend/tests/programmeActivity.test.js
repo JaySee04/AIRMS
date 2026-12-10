@@ -1,4 +1,4 @@
-// Programme Activity data gathering (utils/programmeActivity.js).
+// Screening Progress data gathering (utils/programmeActivity.js).
 //
 // Extracted from routes/athletes.js so the page and the downloadable KPI PDF read
 // from ONE function — two paths computing "the programme's KPIs" would be free to

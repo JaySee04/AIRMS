@@ -43,7 +43,8 @@ const CHROME_CANDIDATES = [
 const chromePath = CHROME_CANDIDATES.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
 
 // Text no signed-out visitor may ever see.
-const PRIVATE_TEXT = /roster|squad readiness|cohort norms|personnel|activity log|screening analytics/i;
+// Old and new page names both (§171): the rename must not quietly narrow this.
+const PRIVATE_TEXT = /roster|squad readiness|my squad|cohort norms|peer groups|personnel|user accounts|activity log|screening analytics|screening progress|athlete records/i;
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -189,9 +190,9 @@ async function visit(browser, route, session) {
 
     console.log('\n3. the pages a role owns actually render');
     for (const [role, route, expect] of [
-      ['admin', '/admin/dashboard', /screening analytics/i],
+      ['admin', '/admin/dashboard', /overview/i],
       ['medical', '/medical/dashboard', /athlete/i],
-      ['coach', '/coach/dashboard', /squad readiness/i],
+      ['coach', '/coach/dashboard', /my squad/i],
     ]) {
       const r = await visit(browser, route, sessions[role]);
       check(`${route} renders for ${role}`, expect.test(r.text), r.text.slice(0, 60).replace(/\s+/g, ' '));
@@ -402,7 +403,7 @@ async function visit(browser, route, session) {
       check('the activity payload carries seasonality', Boolean(season && season.buckets));
 
       const r = await visit(browser, '/admin/activity', sessions.admin);
-      check('the seasonality card is on the page', /Seasonality/i.test(r.text));
+      check('the seasonality card is on the page', /Riskiest time of year/i.test(r.text));
 
       if (season) {
         // The refusal is the feature. Below two years a named "worst quarter" is
@@ -769,7 +770,7 @@ async function visit(browser, route, session) {
         return {
           identity: top(id),
           radar: top(document.querySelector('.medical-hero-row canvas')),
-          muscleMap: top(head(/Muscle Assessment/i)),
+          muscleMap: top(head(/^Body map$/i)),
           assessment: top(head(/Clinical assessment/i)),
           verdictInside: !!id?.querySelector('.medical-id-verdict'),
           bandClass: [...(document.querySelector('.medical-hero-row')?.classList ?? [])]
@@ -1249,11 +1250,11 @@ async function visit(browser, route, session) {
     //
     // JC: "make sure there are easily accessible navigation features like the
     // dashboard back button for the medical staff". Measured before the fix:
-    //   - the sidebar's own "Medical Dashboard" link, clicked with a record
+    //   - the sidebar's own "Athlete Records" link, clicked with a record
     //     open, changed the ADDRESS to the worklist and left the RECORD open;
     //   - a record that failed to load had no back control at all;
     //   - the coach's drill-down was not in the address, so BACK reloaded;
-    //   - Sport Assessment -> record -> BACK came home on the FIRST sport,
+    //   - Sport Overview -> record -> BACK came home on the FIRST sport,
     //     and the record offered no way back to the sport it came from.
     // Every one is a history or layout claim, so it lives here, not in jsdom.
     {
@@ -1324,7 +1325,7 @@ async function visit(browser, route, session) {
       } else {
         await r.page.waitForFunction(() => !!document.querySelector('.back-bar a'), { timeout: SETTLE_MS * 3 }).catch(() => {});
         const offer = await r.page.evaluate(() => document.querySelector('.back-bar a')?.textContent || '');
-        check('sport nav: a record opened from Sport Assessment offers the way back to that sport',
+        check('sport nav: a record opened from Sport Overview offers the way back to that sport',
           offer.includes(chosen), `offer=${JSON.stringify(offer)} sport=${chosen}`);
         await r.page.goBack().catch(() => {});
         await r.page.waitForFunction(() => !!document.querySelector('#sport-pick'), { timeout: SETTLE_MS * 3 }).catch(() => {});

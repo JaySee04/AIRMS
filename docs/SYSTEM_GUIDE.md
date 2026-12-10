@@ -67,7 +67,7 @@ somebody else's clinical alerts.
 
 ## 4. Medical — the clinical view
 
-**Medical Dashboard** (`/medical/dashboard`) — the working screen.
+**Athlete Records** (`/medical/dashboard`) — the working screen.
 
 *Search, then select an athlete.* The left rail searches by name **or IC
 number**, filters by sport and programme, and lists the roster. Search tolerates
@@ -128,7 +128,7 @@ athletes currently flagged as injured, your watchlist, and recent activity.
 - **Lateral symmetry** — which side is weaker per region and by how much. A low
   symmetry score with level sides is reported as "not side-to-side", because that
   is a different finding rather than a contradiction.
-- **Training Prescription** — HoloMotion's own two-week programme, day by day,
+- **Exercise plan** (Training Prescription) — HoloMotion's own two-week programme, day by day,
   reproduced when the report carried one. This is the instrument's advice, not
   SPIRiT's; the *Training Focus* card below it is SPIRiT's own suggestion and
   speaks about load rather than treatment.
@@ -136,16 +136,16 @@ athletes currently flagged as injured, your watchlist, and recent activity.
   muscles are drawn with a dashed edge, the illustration convention for a
   structure lying beneath the plane shown.
 
-**Cohort Norms** (`/medical/cohort-norms`) — read-only view of the norms in
+**Peer Groups** (`/medical/cohort-norms`) — read-only view of the norms in
 force, so a clinician can see what an athlete is being compared against.
 
-**Screening Import** (`/medical/data-upload`) — see §6.
+**Upload Screenings** (`/medical/data-upload`) — see §6.
 
 ---
 
 ## 5. Coach — squad readiness
 
-**Squad Readiness** (`/coach/dashboard`). Read-only, and scoped to the coach's
+**My Squad** (`/coach/dashboard`). Read-only, and scoped to the coach's
 own sport: a coach sees their squad and no one else's.
 
 - **The worklist opens the page**, ranked worst first with the reason for each —
@@ -177,11 +177,11 @@ report is deliberately not available to a coach.
 This is the administrator's surface, built around what ISN needs to operate the
 screening programme rather than to read one athlete.
 
-### Screening Analytics (`/admin/dashboard`)
+### Overview (`/admin/dashboard`)
 
 The squad's **shape**, not only its averages.
 
-- **Direction of travel** — band mix over recent periods, at monthly, quarterly
+- **Trends over time** — band mix over recent periods, at monthly, quarterly
   or yearly grain. The columns have two readings, switched by the toggle above
   them: *Athletes tested* scales height to headcount, *Band mix %* makes every
   column equal so a quiet month is comparable with a busy one. It alternates
@@ -200,7 +200,7 @@ The squad's **shape**, not only its averages.
 - **Subitem heatmap and left–right asymmetry** — the 25-cell table aggregated,
   and a count of athletes with a notable side-to-side gap.
 
-### Programme Activity (`/admin/activity`)
+### Screening Progress (`/admin/activity`)
 
 How the *programme* is running, rather than how an athlete is.
 
@@ -210,18 +210,18 @@ How the *programme* is running, rather than how an athlete is.
   because it calls for a first assessment, not a call-back.
 - **Throughput** per period, and **within-athlete change** between consecutive
   tests, where each athlete is their own control.
-- **Seasonality** — which quarter carries the risk, every year pooled. It
+- **Riskiest time of year** — which quarter carries the risk, every year pooled. It
   **declines to name a season below two years of data**, and says so before the
   table, because with one year "Q3 is worst" is indistinguishable from "Q3 is
   when the weaker squads were screened".
 
-### Cohort Norms (`/admin/thresholds`)
+### Peer Groups (`/admin/thresholds`)
 
 The reference every athlete is scored against, and its governance.
 
-- **Norming Settings** — minimum cohort size, and the escalation rules that
+- **Peer group settings** — minimum cohort size, and the escalation rules that
   decide the band. Sitting directly above the table they move.
-- **Norm inclusion thresholds** — the floors that decide whether a screening
+- **Who counts towards the averages** — the floors that decide whether a screening
   counts toward the norm. They are **deliberately set to 0 (off)**: excluding low
   scores from a norm computed on those very scores biases the mean upward and
   over-flags whoever remains. Excluding *injured* athletes is different, and
@@ -235,7 +235,7 @@ The reference every athlete is scored against, and its governance.
   frozen norm cannot go stale silently. Deleting a pinned version, or restoring
   another over it, is refused.
 
-### Personnel (`/admin/personnel`)
+### User Accounts (`/admin/personnel`)
 
 Staff accounts, and what each may do.
 
@@ -296,7 +296,7 @@ cannot outrank the clinicians.
 The actor's name and role are copied onto the row rather than looked up later: a
 trail that changes when somebody is renamed is not a trail.
 
-### Screening Import (`/admin/data-upload`)
+### Upload Screenings (`/admin/data-upload`)
 
 - **HoloMotion PDF import.** Two steps: extract and preview, then commit. The
   operator attaches each report to a roster athlete by name search. Batch upload
@@ -348,8 +348,8 @@ or forcing a monthly mail, and the import-alert threshold.
 
 ## 7. Executive — oversight
 
-Read-only, deliberately. An executive sees the admin's **Screening Analytics**,
-**Programme Activity**, the **PDF reports** and the **Activity Log** — and can
+Read-only, deliberately. An executive sees the admin's **Overview**,
+**Screening Progress**, the **PDF reports** and the **Activity Log** — and can
 write nothing at all: no import, no norm edits, no roster or personnel changes,
 no settings, no backup.
 
@@ -367,7 +367,7 @@ Five documents, all generated live and streamed as PDFs.
 | Individual screening | Medical, admin, executive; a coach for their own athletes |
 | Team (per sport) | Medical, coach, admin, executive |
 | Holistic (institution-wide) | Admin, executive |
-| Programme Activity KPI | Admin, executive |
+| Screening Progress KPI | Admin, executive |
 | Activity Log | Admin, executive |
 
 The holistic report is also **attached to the monthly digest email**, using the
@@ -411,7 +411,7 @@ reaches the provider, but it does traverse the hosted server first.
 
 **Athletes are invited from the roster, not from the staff form.** An athlete
 account must be bound to their roster record, so it is issued from the **Athlete
-logins** card on Personnel, where the athlete is picked from the roster and the
+logins** card on User Accounts, where the athlete is picked from the roster and the
 binding cannot be mistyped. Medical, coach, admin and executive accounts are
 created from the role picker above it. In both cases the administrator confirms
 the email address before the code is sent.

@@ -176,7 +176,7 @@ function cohortReview(row) {
 }
 
 // Screening scores tracked for previous-vs-latest movement (higher=better
-// except exerciseRisks). Shared by the admin Screening Analytics trend.
+// except exerciseRisks). Shared by the admin Overview trend.
 const TREND_SCORES = [
   ['totalScore', 'Total Score', true],
   ['rom', 'ROM', true],
