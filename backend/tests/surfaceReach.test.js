@@ -243,9 +243,10 @@ describe('a permitted role that no page serves is declared, not silent', () => {
     const table = fs.readFileSync(
       path.join(__dirname, '..', '..', 'docs', 'fyp', 'REPORT_TABLE_4-1.md'), 'utf8',
     );
-    const line = table.split('\n').find((l) => l.includes('| Maintain a Personal Watchlist |'));
+    const line = table.split('\n').find((l) => l.includes('| Maintain Personal Watchlist |'));
     expect(line).toBeDefined();
-    const actors = line.split('|').filter(Boolean).pop().trim();
+    // Column 5 is User Role; FYP I and Status follow it since §172.
+    const actors = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|')[4].trim();
     expect(actors).toContain('Medical Staff');
     expect(actors).not.toContain('Administrator');
   });

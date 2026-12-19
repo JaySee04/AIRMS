@@ -15921,3 +15921,58 @@ is a sentence, and `.jump-link`'s `nowrap` pushed Overview to 385px at 320px;
 verify:layout 0 on 96. Mutation: the one entry the rename broke was a needle
 the sidebar's column realignment no longer matched (ERROR, not SURVIVED). It
 was re-derived, and its mutation was confirmed caught by hand (3 of 7 failing).
+
+## 172. Chapter 4 presents the requirements against FYP I (2026-12-17, JC)
+
+JC: *"Given our newest updates on how we presented the functional
+requirements, revise our FYP II report and viva slides."* The presentation is
+the one JC settled with Dr Hoo in mind on 2026-11-29 ("Functional Requirements:
+FYP I and FYP II"):
+
+- **Table 4.1** lists every FYP I use case and every FYP II use case, each with
+  a status: Kept (3), Changed (16, FYP I wording in italics), New (24),
+  Merged (3) and Removed (14). That gives **43** FYP II use cases, against 36 in
+  FYP I.
+- **Table 4.2** lists the Coach and Executive requirements separately as
+  **Proposed**. Whether they belong in the modules is Dr Hoo's call.
+- **Table 4.3** summarises: 36 → 43, or 44 if the coach's one new use case
+  (C-3, View Squad Readiness) is counted.
+
+Report draft v5 (2026-12-02) had folded Coach and Executive into the main table
+as UC-44, with no statuses. The viva deck still used the 73-use-case numbering
+(UC-48, UC-57, UC-62 and so on), and its non-functional slide listed nine
+requirements against the report's three (JC settled on three on 2026-11-24).
+
+**What changed in the repository.** `docs/fyp/REPORT_TABLE_4-1.md` now holds
+the three tables and is the single source: the report table, the slide tables
+and every Chapter 4 diagram are built from it. The earlier 73-row table, its
+provenance notes and Appendix C are in git history at 84c6ac7.
+`uc-diagrams/generate.js` reads columns by header rather than by position,
+shades a use case by its **Status** ("New") rather than by a numbering cut-off,
+and finds every role named in the User Role cell. The comma split lost Medical
+Staff from "Athlete (now also Medical Staff)" and the athlete from
+"Administrator (creates); Athlete, …". It also now generates **Figure 4.1, the
+functional decomposition** (`fdd.html`). The figure in the report was drawn by
+hand from the 73-row table and kept every one of those leaves after the table
+was cut to 43, so the report's first figure contradicted the table directly
+above it.
+
+**Two tests changed shape, not strength.** `reportTable.test.js` reads the User
+Role column by position, because "last cell" would now read the status word.
+It checks the core roles in Table 4.1 and Coach/Executive in Table 4.2. It now
+lets UC-1 name Athlete as activating an account only while the roster invite
+route (`POST /athletes/:id/invite`, §88) exists. The old rule ("athletes are
+not invitable") predates §88. One sentence was added to UC-1's description so
+the invitation-window guard still has something to check: "The code expires
+after 24 hours." The three Chapter 4 mutation entries were re-pointed at the
+new rows and each was shown caught by hand. `surfaceReach.test.js` follows the
+watchlist row's new title.
+
+**Not fixable from here:** Figures 4.11 and 4.12 have no source in the
+repository. Only their titles carried use-case numbers, so the titles were
+repainted (UC-30 to UC-33; UC-25 and UC-26) and the diagrams are otherwise
+untouched. Word on this machine stopped saving or exporting under automation
+(open and field update finish in seconds, then `SaveAs` and `ExportAsFixedFormat`
+never return; untouched files behave the same). So draft v6 is delivered as a
+.docx that refreshes its contents and lists of tables and figures when opened,
+and JC exports the PDF.

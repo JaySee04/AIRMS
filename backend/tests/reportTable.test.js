@@ -48,6 +48,22 @@ function tableSection() {
   return next === -1 ? rest : rest.slice(0, next);
 }
 
+/** The User Role cell (column 5) of a table row. Not the LAST cell: since the
+ *  2026-12-17 layout (§172) the row carries FYP I and Status columns after it,
+ *  so "the last cell" would read the status word as the actor. */
+function roleCell(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|')[4].trim();
+}
+
+/** A table section by its heading, sliced to the next `## `. */
+function section(heading) {
+  const from = src.indexOf(heading);
+  expect(from).toBeGreaterThan(-1);
+  const rest = src.slice(from + heading.length);
+  const next = rest.search(/^## /m);
+  return next === -1 ? rest : rest.slice(0, next);
+}
+
 /** Every `| UC-n |` row of the functional-requirements table, in file order. */
 function ucRows() {
   return [...tableSection().matchAll(/^\|[^|\n]*\|\s*UC-(\d+)\s*\|([^|\n]*)\|/gm)]
@@ -63,7 +79,7 @@ describe('Chapter 4 use-case table', () => {
     // (SILENT_FAILURES 3l) and this is the standing answer to it.
     expect(rows.length).toBeGreaterThan(40);
     expect(rows[0].n).toBe(1);
-    expect(rows[0].title).toBe('Login');
+    expect(rows[0].title).toBe('Create Account by Invitation');
   });
 
   it('numbers its use cases 1..N with no gap and no duplicate', () => {
@@ -107,10 +123,9 @@ describe('Chapter 4 use-case table', () => {
     // window to 24 hours (§85b). The table was revised and the row describing
     // the thing that changed was not.
     const { INVITE_CODE_TTL_MIN } = require('../src/utils/resetCodes');
-    const row = ucRows().find((r) => r.title === 'Activate Account');
+    const row = ucRows().find((r) => r.title === 'Create Account by Invitation');
     expect(row).toBeDefined();
-    const section = tableSection();
-    const line = section.split('\n').find((l) => l.includes('| Activate Account |'));
+    const line = tableSection().split('\n').find((l) => l.includes('| Create Account by Invitation |'));
     expect(line).toBeDefined();
     const m = line.match(/expires after (\d+) (hours|days)/);
     expect(m).not.toBeNull();
@@ -119,14 +134,11 @@ describe('Chapter 4 use-case table', () => {
   });
 
   it('does not name an actor who cannot reach the use case', () => {
-    // UC-49 listed "Athlete" as able to activate an account, and no athlete
-    // account can ever be invited — `INVITABLE_ROLES` excludes it deliberately
-    // (JC, 2026-08-23) because an athlete account also needs a roster record.
-    // That one predates this revision by five weeks; it is pinned here because
-    // it is the same shape as the error I made one row away.
-    // Read from the route SOURCE, not required — `routes/users.js` builds a
-    // router and pulls in the models, which is why accountLifecycle.test.js
-    // parses it the same way.
+    // UC-49 once listed "Athlete" as able to activate an account when no
+    // athlete could be invited. Since §88 an athlete IS invited, from the
+    // roster (POST /athletes/:id/invite), so naming Athlete is now true, and
+    // it stays true only while that route exists. Read from the route SOURCE,
+    // not required: the route files build routers and pull in the models.
     const routeSrc = fs.readFileSync(
       path.join(__dirname, '..', 'src', 'routes', 'users.js'), 'utf8',
     );
@@ -134,24 +146,41 @@ describe('Chapter 4 use-case table', () => {
     expect(declared).not.toBeNull();
     const INVITABLE_ROLES = JSON.parse(declared[1].replace(/'/g, '"'));
     expect(INVITABLE_ROLES.length).toBeGreaterThan(1); // floor
+    const athleteInvite = /router\.post\('\/:id\/invite'/.test(fs.readFileSync(
+      path.join(__dirname, '..', 'src', 'routes', 'athletes.js'), 'utf8',
+    ));
 
-    const line = tableSection().split('\n').find((l) => l.includes('| Activate Account |'));
-    const actors = line.split('|').filter(Boolean).pop().trim();
+    const line = tableSection().split('\n').find((l) => l.includes('| Create Account by Invitation |'));
+    const actors = roleCell(line);
     expect(actors.length).toBeGreaterThan(0); // floor: the column was found
-    const label = { medical: 'Medical Staff', admin: 'Administrator', coach: 'Coach', executive: 'Executive' };
-    INVITABLE_ROLES.forEach((r) => expect(actors).toContain(label[r]));
+    // Table 4.1 carries the three core roles; Coach and Executive are PROPOSED
+    // and their account access is C-1 / E-1 in Table 4.2.
+    const proposed = section('## Table 4.2');
+    const core = { medical: 'Medical Staff', admin: 'Administrator' };
+    const extended = { coach: 'Coach', executive: 'Executive' };
+    INVITABLE_ROLES.forEach((r) => {
+      if (core[r]) expect(actors).toContain(core[r]);
+      else {
+        const row = proposed.split('\n').find((l) => l.includes(extended[r]) || false);
+        expect(row).toBeDefined();
+      }
+    });
+    expect(proposed).toMatch(/Activate an account by invitation/);
     // And the reverse, which is the direction that was wrong.
-    if (!INVITABLE_ROLES.includes('athlete')) expect(actors).not.toContain('Athlete');
+    if (!athleteInvite) expect(actors).not.toContain('Athlete');
   });
 
   // Actors are what the report is read for, so a role that reaches nothing is
   // either a documentation gap or a role nobody needed.
   it('every shipped role is the actor on at least one use case', () => {
-    const actorColumn = [...tableSection().matchAll(/^\|.*\|\s*UC-\d+\s*\|.*\|([^|\n]*)\|\s*$/gm)]
-      .map((m) => m[1]);
-    expect(actorColumn.length).toBe(rows.length);
-    const all = actorColumn.join(' · ');
-    ['Athlete', 'Medical Staff', 'Administrator', 'Coach', 'Executive', 'System']
+    const lines = tableSection().split('\n').filter((l) => /^\|[^|\n]*\|\s*UC-\d+\s*\|/.test(l));
+    expect(lines.length).toBe(rows.length);
+    const all = lines.map(roleCell).join(' · ');
+    ['Athlete', 'Medical Staff', 'Administrator', 'System']
       .forEach((role) => expect(all).toContain(role));
+    // The two proposed roles are actors in Table 4.2 rather than 4.1 (§172).
+    const proposed = section('## Table 4.2');
+    expect(proposed).toMatch(/^\| Coach \| C-1 \|/m);
+    expect(proposed).toMatch(/^\| Executive \| E-1 \|/m);
   });
 });
